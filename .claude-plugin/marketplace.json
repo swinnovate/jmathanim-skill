@@ -1,0 +1,21 @@
+{
+  "name": "swinnovate",
+  "description": "Agent skills from Swinnovate Inc., starting with the JMathAnim skill for animated explainer videos in Java.",
+  "owner": {
+    "name": "Swinnovate Inc.",
+    "url": "https://swinnovate.com"
+  },
+  "plugins": [
+    {
+      "name": "jmathanim-skill",
+      "source": "./",
+      "description": "Write, fix and review JMathAnim (Java) animation scenes: narrated explainers, math and diagram videos, charts, vertical shorts. Built for JMathAnim by David Gutiérrez Rubio.",
+      "version": "1.0.0",
+      "author": {
+        "name": "Swinnovate Inc.",
+        "url": "https://swinnovate.com"
+      },
+      "license": "Apache-2.0"
+    }
+  ]
+}

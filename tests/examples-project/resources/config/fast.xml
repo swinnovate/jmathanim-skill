@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE JMathAnimConfig SYSTEM "JMathAnimConfig.dtd">
+<JMathAnimConfig>
+    <video>
+        <size width="640" height="360" fps="15"/>
+        <createMovie>true</createMovie>
+        <showPreviewWindow>false</showPreviewWindow>
+        <limitFPS>false</limitFPS>
+        <printProgressBar>false</printProgressBar>
+    </video>
+</JMathAnimConfig>
