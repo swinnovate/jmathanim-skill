@@ -12,7 +12,7 @@ Every `play.*` call **blocks**: the video advances by the animation's runtime, t
 | slide in from / out to an edge | `Commands.moveIn(QUICK, ScreenAnchor.LEFT, obj)`; `moveOut(...)` also removes it |
 | un-draw | `ShowCreation.make(QUICK, obj).setReversed(true)`; removes it at the end |
 | move to a place / by an amount | `play.moveTo(STANDARD, Vec.to(x, y), obj)`, `play.shift(STANDARD, dx, dy, obj)` |
-| follow a path | `MoveAlongPath.make(LONG, path, obj, AnchorType.CENTER, RotationType.SMART, true)`: draw `obj` pointing along +x; `SMART` turns it with the path without flipping it upside down; `true` = constant speed |
+| follow a path | `MoveAlongPath.make(LONG, path, obj, AnchorType.CENTER, RotationType.SMART, true)`: draw `obj` pointing along +x; `SMART` turns it with the path without flipping it upside down; `true` = constant speed, except along a `FunctionGraph` (`known-bugs.md`) |
 | recolour | `Commands.setColor(QUICK, drawColor, fillColor, obj)`; `null` leaves one unchanged; colours as `JMColor.parse("#F2C94C")` |
 | morph A into B | `play.transform(STANDARD, a, b)` |
 | scale / rotate | `Commands.scale(STANDARD, factor, obj)`, `Commands.rotate(STANDARD, angle, obj)` |
