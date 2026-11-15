@@ -49,7 +49,6 @@ Check what you already have with `java -version`, `mvn -version` and `ffmpeg -ve
 | Windows | `winget install EclipseAdoptium.Temurin.21.JDK Gyan.FFmpeg`, then Maven: `scoop install maven` with [Scoop](https://scoop.sh), or download it from [maven.apache.org](https://maven.apache.org/download.cgi) and add its `bin` folder to `PATH` (winget has no official Maven package) |
 | macOS | `brew install --cask temurin@21`, then `brew install maven ffmpeg` (with [Homebrew](https://brew.sh)) |
 | Debian, Ubuntu | `sudo apt install openjdk-21-jdk maven ffmpeg` (on older releases without Java 21, `openjdk-17-jdk`) |
-| Fedora | `sudo dnf install java-21-openjdk-devel maven ffmpeg-free` |
 
 Open a new terminal afterwards, so it finds the new commands. Your coding agent can also run these for you.
 
