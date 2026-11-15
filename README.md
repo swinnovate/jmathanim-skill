@@ -40,6 +40,19 @@ The repo contains:
 - Nothing else for narration: the voices are built in. The free Kokoro voice downloads its engine and model once on first use (about 140 MB, checked against pinned SHA-256 hashes). A cloud voice, such as ElevenLabs or Google Chirp 3, needs your own account with that provider.
 - Recommended: the `ffmpeg` command. Rendering does not need it, and neither does burning in captions: JMathAnim brings its own copy of ffmpeg through Maven, which encodes the video, mixes in the voice, and is reused to draw the captions in. The agent uses the command to check its work: still-frame sheets, and measuring that the voice is really audible. Without it the agent can't run those checks, and the test suite skips its audio check.
 
+### Installing Java, Maven and ffmpeg
+
+Check what you already have with `java -version`, `mvn -version` and `ffmpeg -version`. Install what is missing:
+
+| System | Command |
+|---|---|
+| Windows | `winget install EclipseAdoptium.Temurin.21.JDK Gyan.FFmpeg`, then Maven: `scoop install maven` with [Scoop](https://scoop.sh), or download it from [maven.apache.org](https://maven.apache.org/download.cgi) and add its `bin` folder to `PATH` (winget has no official Maven package) |
+| macOS | `brew install --cask temurin@21`, then `brew install maven ffmpeg` (with [Homebrew](https://brew.sh)) |
+| Debian, Ubuntu | `sudo apt install openjdk-21-jdk maven ffmpeg` (on older releases without Java 21, `openjdk-17-jdk`) |
+| Fedora | `sudo dnf install java-21-openjdk-devel maven ffmpeg-free` |
+
+Open a new terminal afterwards, so it finds the new commands. Your coding agent can also run these for you.
+
 ## How do I install it?
 
 **Claude Code:** install it as a plugin. Type this inside Claude Code:

@@ -85,6 +85,8 @@ public class Hello extends StarterScene {
 
 **Start scenes with `render(new X())`, not `new X().execute()`.** If `runSketch()` throws, `execute()` leaves the JVM hanging forever with no message, because the renderer's threads keep it alive. `render()` prints the error and exits.
 
+Example: `examples/Hello.java`, the smallest scene. It extends `Scene2D` directly, so it also shows the plain library without the starter, and it loads its own config file from `resources/config/`.
+
 Inside `runSketch()` you have `play`, `add`/`remove`, `waitSeconds`, `camera`, `config`, `getMathView()` and `getFrameCount()`.
 
 ## Rendering
@@ -135,7 +137,9 @@ Replace `DURATION` with the video length in seconds. With 12 frames, a video ove
 
 ```bash
 ffmpeg -i media/Long_360.mp4 -vf "fps=1/3,scale=-1:180,tile=10x5" -frames:v 1 sheet.png
-``` For the last frame only: `ffmpeg -sseof -0.3 -i media/Hello_360.mp4 -frames:v 1 last.png`.
+```
+
+For the last frame only: `ffmpeg -sseof -0.3 -i media/Hello_360.mp4 -frames:v 1 last.png`.
 
 ## Config files
 

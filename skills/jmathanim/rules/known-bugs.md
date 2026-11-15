@@ -34,3 +34,5 @@ Traps that aren't bugs live with their topic:
 - fonts: `text.md`;
 - `MathObject<?>`: `shapes-and-styling.md`;
 - Windows file locks: `setup.md`.
+
+Examples: `examples/KnownBugs.java`, `examples/MoreKnownBugs.java`, `examples/OvalBoxCheck.java`. They trigger the bugs on purpose, to show each failure: never copy code from them.
