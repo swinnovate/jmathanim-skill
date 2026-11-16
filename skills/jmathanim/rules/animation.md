@@ -97,7 +97,7 @@ playAnimation(ShowCreation.make(STANDARD, group).addDelayEffect(0.6));          
 playAnimation(Concatenate.make(WaitAnimation.make(QUICK), Commands.growIn(QUICK, dot)));  // wait, then pop
 ```
 
-- `addDelayEffect(p)`: p (0 to under 1) is the share of the runtime spent spreading the starts. The whole animation still ends on time. It works on `AnimationGroup`, showCreation and shift animations.
+- `addDelayEffect(p)`: p (0 to under 1) is the share of the runtime spent spreading the starts. The whole animation still ends on time. It exists only on `AnimationGroup`, showCreation, shift and `moveTo`, and LaTeX transforms. `fadeIn`, `growIn`, `scale`, `rotate` and `setColor` don't have it: put one per object in `AnimationGroup.make(...)` and call it on the group.
 - `Concatenate` plays its parts in order, and its runtime is their sum. Put one inside `play.run` to start something part-way through another.
 
 ## Morphing: what is on stage afterwards

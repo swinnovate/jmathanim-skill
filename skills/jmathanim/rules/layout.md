@@ -1,6 +1,6 @@
 # Layout: stack, align, groups
 
-**Place objects relative to other objects or to the screen, never by typed coordinates.** When one block grows, everything stacked under it moves with it. With absolute positions, it overlaps. The exception is data: when a position *is* a value, such as a time on a timeline, map it through one function and place everything else relative to that (`charts.md`).
+**Place objects relative to other objects or to the screen, never by typed coordinates.** When one block grows, everything stacked under it moves with it. With absolute positions, it overlaps. The exception is data: when a position *is* a value, such as a time on a timeline, map it through one function and place everything else relative to that (`charts.md`). Geometry is the same: a figure whose shape *is* its coordinates, such as a 3-4-5 triangle or a unit circle, is built from coordinates in its own units. Group it, then place the group relative to the screen, and its labels relative to its parts.
 
 ## stack(): put A next to B
 

@@ -102,6 +102,29 @@ public class MoreAnimation extends StarterScene {
         System.out.printf("CHECK %s Concatenate(wait 1 s, growIn 1 s) took %.2fs%n", Math.abs(took - 2) < 0.15 ? "ok" : "FAIL", took);
         remove(dot);
 
+        // 5b. fadeIn has no addDelayEffect: one fadeIn per object in a group, and stagger the group.
+        Shape[] row = new Shape[4];
+        AnimationGroup fades = AnimationGroup.make();
+        for (int i = 0; i < 4; i++) {
+            row[i] = Shape.square().scale(0.15).setColor("#1F6FB2").moveTo(-0.6 + 0.4 * i, -0.6);
+            fades.add(Commands.fadeIn(QUICK, row[i]));
+        }
+        double[] lastWhenFirstDone = {-1};
+        boolean[] started = {false};
+        Shape spy2 = Shape.circle().scale(0.01).setFillAlpha(0).setDrawAlpha(0);
+        spy2.registerUpdater(AlwaysUpdater.make(m -> {
+            if (isInScene(row[0]) && row[0].getFillColor().getAlpha() < 0.5) started[0] = true;
+            if (started[0] && lastWhenFirstDone[0] < 0 && row[0].getFillColor().getAlpha() > 0.99)
+                lastWhenFirstDone[0] = isInScene(row[3]) ? row[3].getFillColor().getAlpha() : 0;
+            return true;
+        }));
+        add(spy2);
+        playAnimation(fades.addDelayEffect(0.6));
+        System.out.printf("CHECK %s grouped fadeIns with addDelayEffect(0.6) stagger: last square at alpha %.2f when the first is done%n",
+                lastWhenFirstDone[0] >= 0 && lastWhenFirstDone[0] < 0.5 ? "ok" : "FAIL", lastWhenFirstDone[0]);
+        remove(spy2);
+        remove(row);
+
         // 6. Re-arrange a group, landing centred: lay out a copy, then move each member to its twin.
         MathObjectGroup tiles = MathObjectGroup.make();
         for (int i = 0; i < 6; i++) tiles.add(Shape.square().scale(0.3).setColor(i % 2 == 0 ? "#1F6FB2" : "#E07B39"));

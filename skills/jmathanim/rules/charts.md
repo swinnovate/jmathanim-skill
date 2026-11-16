@@ -38,6 +38,7 @@ play.fadeIn(QUICK, axes);
 - To style the parts, use:
   - `getxAxis()` and `getyAxis()` for the axis lines;
   - each `TickAxes` in `getXticks()`, through its `getTick()` and `getLegend()`.
+- **Tick labels come out 0.038 high**, below the 0.050 minimum for text. Scale them up: `for (TickAxes t : axes.getXticks()) t.getLegend().scale(1.6);` gives body size, and it sticks. `setLegendVisible(false)` hides one, for example where the curve crosses it.
 
 ## Function graphs
 

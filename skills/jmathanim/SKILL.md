@@ -20,9 +20,9 @@ JMathAnim renders 2D animations to MP4 from Java code (`Scene2D`, `play.*`). Thi
 
 1. **One focal point per beat, revealed in narration order.** Nothing appears before it is mentioned. Dim or remove what is no longer discussed.
 2. **Keep content inside the safe area**: x within ±1.96, y between −0.97 and 1.075. The view is 4 × 2.25. For a 9:16 short, `safeArea()` gives the limits that clear the platform's buttons, and text needs about 2.5× the size (`rules/coordinates-and-safe-area.md`). Run with `-Daudit=true` to list violations, overlapping text, and text that is covered or hard to read.
-3. **Position relative to things**: `stack().toObject()`, `align()`, groups with `setLayout()`. Never place by typed coordinates. Headings and the closing card are always centred on screen, with each line of a wrapped heading centred too (`rules/layout.md`).
+3. **Position relative to things**: `stack().toObject()`, `align()`, groups with `setLayout()`. Never place by typed coordinates, except where the position *is* the data or the geometry. Headings and the closing card are always centred on screen, with each line of a wrapped heading centred too (`rules/layout.md`).
 4. **Plain text is `TextMathObject` with a real font** (`"Arial"`); LaTeX only for math. Body height 0.058, never below 0.050. Predict widths, and wrap rather than shrink.
-5. **Start each beat with `say("...")`, end it with `endBeat()`.** Never hand-sum runtimes; they round down per frame. Every `say()` also writes a caption; when the written form differs from the spoken one, use `say(spoken, caption)` (`rules/timing-and-beats.md`).
+5. **Start each beat with `say("...")`, end it with `endBeat()`.** Never hand-sum runtimes; they round down per frame. Every `say()` also writes a caption; when the written form differs from the spoken one, use `say(spoken, caption)` (`rules/timing-and-beats.md`). A video with no narration starts each beat with `beat(seconds)` instead.
 6. **To show things together, put them in one `play.run(...)`.** Separate calls run one after another. Two animations on the *same* object need the order and `setUseObjectState(false)` from `rules/animation.md`.
 7. **`setArrowThickness(5)` on every arrow and connector, 10 on 9:16.** The default head is huge.
 8. **Rounded boxes come from `roundedRectangle()`**, never `OvalBox.make`.
@@ -52,6 +52,6 @@ JMathAnim renders 2D animations to MP4 from Java code (`Scene2D`, `play.*`). Thi
 
 1. Compile with `-Xlint:deprecation,rawtypes` (not `mvn -q`) and fix every warning.
 2. Render a preview: `-Dpreview=true -Daudit=true -Dtts=off`. It is silent and fast. Fix every `AUDIT` and `ERROR` line.
-3. Look at a contact sheet of frames (command in `rules/setup.md`). Check for overlaps, clipped text and anything missing.
-4. Render with the voice (`-Dtts=kokoro`, free; or a cloud voice the user asked for, added as `rules/timing-and-beats.md` shows), and at full size (`-Dsize=1080` or `720`), only when the preview is right.
+3. Look at a contact sheet of frames (command in `rules/setup.md`). Check for overlaps, clipped text and anything missing. The audit looks only at the still moment at each `endBeat()`, so for swaps, hops and objects on paths, also take frames during the motion.
+4. Render with the voice (`-Dtts=kokoro`, free; or a cloud voice the user asked for, added as `rules/timing-and-beats.md` shows), and at full size (`-Dsize=1080` or `720`), only when the preview is right. A video with no narration renders with `-Dsize=1080 -Dtts=off`; skip the volume check in step 5.
 5. Check the final render. The log must end with `Movie created at ...` and contain no `ERROR`. Then check the voice is really there: `ffmpeg -i video.mp4 -af volumedetect -vn -f null -` must report a `max_volume` well above −60 dB. Don't just check that an audio stream exists. JMathAnim writes one even when it is silent (about −91 dB).

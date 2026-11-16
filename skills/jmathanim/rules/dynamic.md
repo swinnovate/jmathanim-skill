@@ -50,6 +50,27 @@ play.scalar(LONG, -1.5, 1.5, x);
 - `dependingOn(x)` makes it rerun when `x` changes. Without it, it runs every frame anyway.
 - `obj.unregisterUpdater(u)` stops one; keep a reference to `u`.
 
+## Shapes that change every frame
+
+A radius that turns, an angle arc that opens, a graph traced as it grows: write each as a `ParametricCurve` with `(s, w) -> ...` lambdas, and set its `w` from one shared `Scalar` in an updater. Then one `ScalarAnimation` moves everything together, in step:
+
+```java
+Scalar theta = Scalar.make(0);
+ParametricCurve arc = ParametricCurve.make(          // s runs 0..1 along the curve; w is the angle
+        (s, w) -> 0.5 * Math.cos(s * w), (s, w) -> 0.5 * Math.sin(s * w), (s, w) -> 0.0, 0, 1, 80);
+arc.registerUpdater(AlwaysUpdater.make(m -> { arc.setValue(Math.max(theta.getValue(), 1e-4)); return true; })
+        .dependingOn(theta));
+dot.registerUpdater(AlwaysUpdater.make(m -> {
+    m.moveTo(0.5 * Math.cos(theta.getValue()), 0.5 * Math.sin(theta.getValue()));
+    return true;
+}).dependingOn(theta));
+add(arc, dot);
+playAnimation(ScalarAnimation.make(LONG, 0, Math.PI, theta));
+```
+
+- Keep `w` above 0 (`1e-4` here): a curve of length 0 has nothing to draw.
+- Build such curves where they will be drawn; the recompute ignores `shift()` (`charts.md`).
+
 ## Trails
 
 ```java

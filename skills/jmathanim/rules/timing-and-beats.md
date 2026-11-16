@@ -27,6 +27,14 @@ An overrun is easy to miss in a silent preview, because the beat just grows. Fix
 - It does nothing if the animations already ran past the clip, so an extra `waitSeconds(1.5)` inside a beat is fine.
 - `endBeat(0)` cuts to the next beat with no gap.
 
+**A video with no narration** keeps the same shape: start each beat with `beat(seconds)` instead of `say()`, for how long the beat should hold at least, and end it with `endBeat()`. The audit and `-Dtiming=true` work as usual. Example: `examples/BeatTiming.java`.
+
+```java
+beat(2.5);                          // this beat lasts at least 2.5 s
+play.showCreation(STANDARD, sun);
+endBeat();
+```
+
 **Never subtract runtimes from the clip length by hand** (`waitSeconds(dur - STANDARD - QUICK)`). JMathAnim rounds every duration *down* to whole frames, so the sum drifts short: ten `waitSeconds(0.11)` advance 0.67 s, not 1.10 s, at 15 fps. The subtraction also breaks silently the first time someone adds an animation.
 
 ## Choosing a voice

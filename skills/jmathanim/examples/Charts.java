@@ -8,6 +8,7 @@ import com.jmathanim.enums.TickType;
 import com.jmathanim.mathobjects.MathObject;
 import com.jmathanim.mathobjects.axes.Axes;
 import com.jmathanim.mathobjects.axes.AxisScale;
+import com.jmathanim.mathobjects.axes.TickAxes;
 import com.jmathanim.mathobjects.compound.MathObjectGroup;
 import com.jmathanim.mathobjects.shapes.ContourPlot;
 import com.jmathanim.mathobjects.shapes.FunctionGraph;
@@ -91,9 +92,18 @@ public class Charts extends StarterScene {
                 x -> data.getYScale().toWorld(40 * Math.exp(-data.getXScale().toData(x) / 30) + 5),
                 data.getXScale().toWorld(0), data.getXScale().toWorld(100));
         fit.setDrawColor("#E07B39").setThickness(4);
+        // Tick labels come out below the 0.050 text minimum: scale them up; hide one where it would clash.
+        TickAxes firstTick = data.getXticks().get(0);
+        double tickH = firstTick.getLegend().getHeight();
+        for (TickAxes t : data.getXticks()) t.getLegend().scale(1.6);
+        for (TickAxes t : data.getYticks()) t.getLegend().scale(1.6);
+        data.getYticks().get(0).setLegendVisible(false);   // the y "0" would sit on the x "0"
         beat(3);
         play.fadeIn(QUICK, data);
         playAnimation(ShowCreation.make(STANDARD, dots).addDelayEffect(0.5));
+        System.out.printf("CHECK %s tick labels %.3f high (under the 0.050 minimum), %.3f after scale(1.6) and a fade; hidden one stays hidden: %s%n",
+                tickH < 0.05 && firstTick.getLegend().getHeight() > 0.055 && !data.getYticks().get(0).isLegendVisible() ? "ok" : "changed",
+                tickH, firstTick.getLegend().getHeight(), !data.getYticks().get(0).isLegendVisible());
         endBeat();
         beat(2);
         play.showCreation(STANDARD, fit);
