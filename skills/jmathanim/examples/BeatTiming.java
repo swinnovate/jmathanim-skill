@@ -70,8 +70,15 @@ public class BeatTiming extends StarterScene {
 
         // E2: say(text) writes its line as a caption too, to an .srt named like the video.
         File srt = new File("media", getClass().getSimpleName() + "_" + config.getMediaHeight() + ".srt");
+        java.util.List<String> before0 = java.nio.file.Files.readAllLines(srt.toPath());
+        System.out.printf("CHECK %s say(text) writes its caption: %s%n", before0.contains(line) ? "ok" : "FAIL", before0);
+
+        // E3: narrate(wav, caption) captions a recorded clip; narrate(wav) alone writes none.
+        narrate(clip.getPath(), "A recorded line.");
+        endBeat();
         java.util.List<String> before = java.nio.file.Files.readAllLines(srt.toPath());
-        System.out.printf("CHECK %s say(text) writes its caption: %s%n", before.contains(line) ? "ok" : "FAIL", before);
+        System.out.printf("CHECK %s narrate(wav, caption) writes its caption: %s%n",
+                before.contains("A recorded line.") && before.size() > before0.size() ? "ok" : "FAIL", before.subList(before0.size(), before.size()));
 
         // F: say(spoken, caption) captions the written form, split into short lines.
         double from = getFrameCount() / (double) fps;

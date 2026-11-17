@@ -77,6 +77,7 @@ public abstract class StarterScene extends Scene2D {
     /**
      * Call first in {@code setupSketch()}. Size from {@code -Dsize=360|720|1080} (360 renders at
      * 15 fps, 720 at 30, 1080 at 60; {@code -Dpreview=true} means 360); default 1080.
+     * {@code -Dfps=30} overrides the frame rate, e.g. to render 1080 in about half the time.
      * {@code -Dvertical=true} swaps width and height for 9:16. Numbers format with a decimal point
      * on any machine: counter formats follow the default locale, which can use a comma.
      */
@@ -89,7 +90,7 @@ public abstract class StarterScene extends Scene2D {
         boolean vertical = Boolean.getBoolean("vertical");
         config.setMediaWidth(vertical ? h : w);
         config.setMediaHeight(vertical ? w : h);
-        config.setFPS(h <= 360 ? 15 : h <= 720 ? 30 : 60);
+        config.setFPS(Integer.getInteger("fps", h <= 360 ? 15 : h <= 720 ? 30 : 60));
         config.setLimitFPS(false);
         config.setBackgroundColor(dark ? "#121216" : "#FFFFFF");
         darkTheme = dark;
@@ -203,6 +204,14 @@ public abstract class StarterScene extends Scene2D {
         }
         playSound("!" + f.getPath());   // "!" = absolute path; a bare name is looked up in resources/sounds/
         beat(seconds);
+        return seconds;
+    }
+
+    /** As {@link #narrate(String)}, and writes {@code caption} for the clip, as {@link #say(String, String)} does. */
+    protected double narrate(String wavPath, String caption) throws Exception {
+        double start = getFrameCount() / fps();
+        double seconds = narrate(wavPath);
+        if (!skipping) appendCaption(caption, start, seconds);
         return seconds;
     }
 

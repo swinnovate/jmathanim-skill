@@ -100,6 +100,7 @@ mvn compile exec:java -Dexec.mainClass=demo.Hello -Dpreview=true -Daudit=true
 | `-Dpreview=true` or `-Dsize=360` | 640×360 at 15 fps, fast |
 | `-Dsize=720` | 1280×720 at 30 fps |
 | `-Dsize=1080` (default) | 1920×1080 at 60 fps, about 4× slower than 360 |
+| `-Dfps=30` | overrides the frame rate of any size, in scenes that call `configure()`; 1080 at 30 fps renders in about half the time of 60 |
 | `-Dvertical=true` | swaps width and height, for 9:16 shorts; then use `safeArea()` and the `V_` text sizes (`coordinates-and-safe-area.md`) |
 | `-Daudit=true` | at every `endBeat()`, prints an `AUDIT` line for anything outside the safe area, text overlapping text, text covered by a shape or low in contrast, a filled box hidden inside another, and an empty stage while the narrator is still talking |
 | `-Dtiming=true` | at every `endBeat()`, prints a `TIMING` line: the clip's length against the animations, and any overrun (`timing-and-beats.md`) |
@@ -124,6 +125,24 @@ section3();                // only this part is rendered
 ```
 
 The objects the skipped sections leave on stage are still there. `StarterScene` also keeps their narration silent; the plain library would play it all at the start.
+
+For a long lesson, put the skip point behind a property, so previewing section 7 needs no code change:
+
+```java
+int from = Integer.getInteger("from", 1);   // -Dfrom=7
+for (int i = 1; i <= SECTIONS; i++) {
+    if (i == from) enableAnimations(); else if (i == 1) disableAnimations();
+    section(i);
+}
+```
+
+A diagram that returns in several sections (a state machine, a frame layout) is built once, as a field. To clear a section but keep it, remove everything else. The stage holds the diagram's **members**, not its group (`animation.md`), so compare against them:
+
+```java
+java.util.Set<MathObject<?>> keep = new java.util.HashSet<>(diagram.getObjects());
+MathObject<?>[] gone = getMathObjects().stream().filter(m -> !keep.contains(m)).toArray(MathObject<?>[]::new);
+play.fadeOut(QUICK, gone);
+```
 
 ## Review a render quickly
 

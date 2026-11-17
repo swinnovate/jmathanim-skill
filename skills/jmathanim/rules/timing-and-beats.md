@@ -65,7 +65,19 @@ Only when the user asks for one. The skill ships no cloud voice, so write a smal
 6. **Test one line** before rendering the whole video, and check it is audible (`ffmpeg ... volumedetect`, as in SKILL.md).
 7. **Tell the user** that each narration line is sent to the provider and billed per character. Clips are cached, so only new or changed lines cost anything; iterate with `-Dtts=off`.
 
-For audio you recorded yourself, use `narrate("clips/beat03.wav")`. It plays a WAV file and starts a beat exactly as long as it.
+### Recorded narration
+
+For clips already spoken (a voice actor, another TTS tool, a client's recording), use `narrate()` in place of `say()`. Everything else is the same: it plays the WAV and starts a beat exactly as long as it, and `endBeat()` ends the beat.
+
+```java
+narrate("clips/beat03.wav", "The AP replies after SIFS.");   // play it, beat = clip length, write the caption
+play.showCreation(STANDARD, ack);
+endBeat();
+```
+
+- `narrate(wav)` alone writes no caption; pass the line as the second argument to get one.
+- Paths are relative to the working directory. The file must be WAV.
+- Clips never overlap, because each beat lasts at least its clip; `-Dtiming=true` shows any beat that runs long.
 
 ## Planning the narration
 

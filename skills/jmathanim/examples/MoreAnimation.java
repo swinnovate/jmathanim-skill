@@ -125,6 +125,22 @@ public class MoreAnimation extends StarterScene {
         remove(spy2);
         remove(row);
 
+        // 5c. The stage holds a group's members, not the group. Clear a section but keep a diagram.
+        Shape n1 = Shape.circle().scale(0.12).moveTo(-0.5, -0.5), n2 = Shape.circle().scale(0.12).moveTo(0, -0.5);
+        MathObjectGroup diagram = MathObjectGroup.make(n1, n2);
+        Shape note = Shape.square().scale(0.12).moveTo(0.6, -0.5);
+        play.showCreation(QUICK, diagram);
+        add(note);
+        boolean groupListed = getMathObjects().contains(diagram), membersListed = getMathObjects().contains(n1);
+        java.util.Set<com.jmathanim.mathobjects.MathObject<?>> keep = new java.util.HashSet<>(diagram.getObjects());
+        com.jmathanim.mathobjects.MathObject<?>[] gone = getMathObjects().stream().filter(m -> !keep.contains(m) && m != spy)
+                .toArray(com.jmathanim.mathobjects.MathObject<?>[]::new);
+        play.fadeOut(QUICK, gone);
+        System.out.printf("CHECK %s group listed on stage=%s, members=%s; after clearing all but the diagram: diagram on stage=%s, note on stage=%s%n",
+                !groupListed && membersListed && isInScene(n1) && isInScene(n2) && !isInScene(note) ? "ok" : "FAIL",
+                groupListed, membersListed, isInScene(n1) && isInScene(n2), isInScene(note));
+        remove(diagram);
+
         // 6. Re-arrange a group, landing centred: lay out a copy, then move each member to its twin.
         MathObjectGroup tiles = MathObjectGroup.make();
         for (int i = 0; i < 6; i++) tiles.add(Shape.square().scale(0.3).setColor(i % 2 == 0 ? "#1F6FB2" : "#E07B39"));

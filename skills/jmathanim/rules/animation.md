@@ -140,7 +140,7 @@ Connectors attached to the members follow them.
 
 - Pass a `MathObjectGroup` instead of listing members: `play.fadeIn(QUICK, group)`.
 - `play.rotate` on several separate objects spins each around its own centre. Group them to rotate rigidly.
-- End a section by fading out what you showed, then `remove(group)` if you'll rebuild it. `getMathObjects()` lists everything on stage.
+- End a section by fading out what you showed, then `remove(group)` if you'll rebuild it. `getMathObjects()` lists everything on stage. A group is never on that list: `add`, `fadeIn` and `showCreation` put its **members** there, so `getMathObjects().contains(group)` is false. `remove(group)` still removes the members.
 
 ## Don't
 
