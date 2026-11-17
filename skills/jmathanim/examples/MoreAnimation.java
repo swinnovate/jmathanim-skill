@@ -141,6 +141,16 @@ public class MoreAnimation extends StarterScene {
                 groupListed, membersListed, isInScene(n1) && isInScene(n2), isInScene(note));
         remove(diagram);
 
+        // 5d. Transform.make: a morph as an Animation, run beside another. Then turn about a chosen point.
+        Shape morphFrom = Shape.square().scale(0.15).moveTo(-0.6, -0.5), morphTo = Shape.circle().scale(0.15).moveTo(0, -0.5);
+        Shape turnedSq = Shape.square().scale(0.1).moveTo(0.6, -0.5);
+        add(morphFrom, turnedSq);
+        play.run(com.jmathanim.animations.transform.Transform.make(QUICK, morphFrom, morphTo), Commands.rotate(QUICK, Vec.to(0.6, -0.6), Math.PI, turnedSq));
+        System.out.printf("CHECK %s Transform.make in play.run: square on stage=%s, circle on stage=%s; rotate about (0.6,-0.6) moved the square to (%.2f, %.2f)%n",
+                !isInScene(morphFrom) && isInScene(morphTo) && Math.abs(turnedSq.getCenter().getY() + 0.7) < 0.01 ? "ok" : "FAIL",
+                isInScene(morphFrom), isInScene(morphTo), turnedSq.getCenter().getX(), turnedSq.getCenter().getY());
+        remove(morphTo, turnedSq);
+
         // 6. Re-arrange a group, landing centred: lay out a copy, then move each member to its twin.
         MathObjectGroup tiles = MathObjectGroup.make();
         for (int i = 0; i < 6; i++) tiles.add(Shape.square().scale(0.3).setColor(i % 2 == 0 ? "#1F6FB2" : "#E07B39"));

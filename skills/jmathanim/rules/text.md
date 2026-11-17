@@ -32,7 +32,7 @@ f.setLatex("$E^2 = (pc)^2 + (mc^2)^2$");      // replace content in place
 ```
 
 - **Double every backslash** in Java strings: `"$\\frac{a}{b}$"`. A single one before `f`, `n`, `t`, `b` or `r` is a valid Java escape, so `"$\frac{a}{b}$"` compiles without a warning, and the formula comes out wrong. Take extra care when a script generates the Java source.
-- `\dfrac` throws a NullPointerException, so use `\frac`.
+- `\dfrac` throws a NullPointerException, so use `\frac`. Inside `$...$`, `\frac` is set small, at about 0.64 of full height; for a full-size fraction write `\displaystyle\frac{n(n+1)}{2}`.
 - `align` environments, TikZ and most packages are **not** supported. `\\` does break lines, in text, in math and inside `pmatrix`. But the lines come out centred, so for left-aligned text use one object per line.
 - `\jlmText{...}` puts plain words inside a formula: `"$v = \\jlmText{speed}$"`. Prefer it to `\text{...}`, which spaces a colon like math ("Example :  Two"); `\jlmText{Example: Two}` sets it as normal text.
 - **Leading spaces are dropped**, both in text mode and inside `\jlmText`. To indent, `shift()` the object.

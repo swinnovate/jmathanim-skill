@@ -14,8 +14,8 @@ Every `play.*` call **blocks**: the video advances by the animation's runtime, t
 | move to a place / by an amount | `play.moveTo(STANDARD, Vec.to(x, y), obj)`, `play.shift(STANDARD, dx, dy, obj)` |
 | follow a path | `MoveAlongPath.make(LONG, path, obj, AnchorType.CENTER, RotationType.SMART, true)`: draw `obj` pointing along +x; `SMART` turns it with the path without flipping it upside down; `true` = constant speed, except along a `FunctionGraph` (`known-bugs.md`) |
 | recolour | `Commands.setColor(QUICK, drawColor, fillColor, obj)`; `null` leaves one unchanged; colours as `JMColor.parse("#F2C94C")` |
-| morph A into B | `play.transform(STANDARD, a, b)` |
-| scale / rotate | `Commands.scale(STANDARD, factor, obj)`, `Commands.rotate(STANDARD, angle, obj)` |
+| morph A into B | `play.transform(STANDARD, a, b)`; as an Animation for `play.run` or a group, `Transform.make(STANDARD, a, b)` (there is no `Commands.transform`) |
+| scale / rotate | `Commands.scale(STANDARD, factor, obj)`, `Commands.rotate(STANDARD, angle, obj)`. A group turns rigidly about its bounding-box centre; to turn about a chosen point, `Commands.rotate(STANDARD, Vec.to(x, y), angle, obj)` |
 | appear / vanish instantly | `add(obj)`, `remove(obj)` |
 | hold still | `waitSeconds(1)` |
 

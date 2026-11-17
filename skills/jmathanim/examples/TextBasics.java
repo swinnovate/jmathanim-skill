@@ -106,6 +106,11 @@ public class TextBasics extends StarterScene {
         double h = text("Ag", BODY).getHeight();
         System.out.printf("CHECK %s text height: measured %.4f for requested %.4f%n",
                 Math.abs(h - BODY) < 0.01 ? "ok" : "FAIL", h, BODY);
+        // An inline \frac is set small; \displaystyle gives the full size.
+        double small = com.jmathanim.mathobjects.text.LatexMathObject.make("$\\frac{n(n+1)}{2}$").getHeight();
+        double full = com.jmathanim.mathobjects.text.LatexMathObject.make("$\\displaystyle\\frac{n(n+1)}{2}$").getHeight();
+        System.out.printf("CHECK %s inline \\frac is %.2f of \\displaystyle\\frac's height%n",
+                small / full < 0.8 ? "ok" : "changed", small / full);
     }
 
     public static void main(String[] args) {
