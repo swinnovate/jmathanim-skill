@@ -6,6 +6,7 @@
     "name": "Swinnovate Inc.",
     "url": "https://swinnovate.com"
   },
+  "icon": "./icon.png",
   "homepage": "https://github.com/swinnovate/jmathanim-skill",
   "repository": "https://github.com/swinnovate/jmathanim-skill",
   "license": "Apache-2.0",

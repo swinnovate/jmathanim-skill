@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1024 1024" width="1024" height="1024">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#1B1D29"/>
+      <stop offset="1" stop-color="#0D0E13"/>
+    </linearGradient>
+    <linearGradient id="play" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#4A9BE0"/>
+      <stop offset="1" stop-color="#1F6FB2"/>
+    </linearGradient>
+  </defs>
+  <rect width="1024" height="1024" fill="url(#bg)"/>
+  <!-- play triangle: the video -->
+  <path d="M372 276 L372 748 L768 512 Z" fill="url(#play)" stroke="url(#play)" stroke-width="96" stroke-linejoin="round"/>
+  <!-- plotted curve: the maths, drawn in motion -->
+  <path d="M150 716 C 318 716, 372 336, 536 336 S 716 610, 852 410" fill="none" stroke="#0D0E13" stroke-width="92" stroke-linecap="round" opacity="0.35"/>
+  <path d="M150 716 C 318 716, 372 336, 536 336 S 716 610, 852 410" fill="none" stroke="#FFFFFF" stroke-width="52" stroke-linecap="round"/>
+  <!-- moving point at the head of the curve -->
+  <circle cx="852" cy="410" r="74" fill="#0D0E13"/>
+  <circle cx="852" cy="410" r="54" fill="#E07B39"/>
+</svg>
