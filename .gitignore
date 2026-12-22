@@ -11,3 +11,5 @@ tests/examples-project/resources/sounds/
 *.log
 # Trial videos made with the skill; kept local
 trials/
+# macOS folder metadata; the plugin directory refuses it
+.DS_Store

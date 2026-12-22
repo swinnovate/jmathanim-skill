@@ -1,12 +1,12 @@
 {
   "name": "jmathanim-skill",
-  "version": "1.0.1",
+  "version": "1.0.2",
   "description": "Write, fix and review JMathAnim (Java) animation scenes: narrated explainers, math and diagram videos, charts, vertical shorts, with built-in voices and captions. Built for JMathAnim by David Gutiérrez Rubio.",
   "author": {
     "name": "Swinnovate Inc.",
     "url": "https://swinnovate.com"
   },
-  "icon": "./icon.png",
+  "icon": "./.claude-plugin/icon.png",
   "homepage": "https://github.com/swinnovate/jmathanim-skill",
   "repository": "https://github.com/swinnovate/jmathanim-skill",
   "license": "Apache-2.0",

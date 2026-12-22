@@ -1,6 +1,6 @@
 ---
 name: jmathanim
-description: Write, fix and review JMathAnim (Java) animation scenes. Use when code imports com.jmathanim, extends Scene2D, or the user wants an animated video rendered with JMathAnim in Java: explainers, math and diagram videos, data stories, marketing clips, vertical shorts. Covers layout, text, narration with any text-to-speech engine, timing, motion design, charts, live counters, and the library's silent-failure bugs in 1.5.1. Not for Python Manim.
+description: "Write, fix and review JMathAnim (Java) animation scenes. Use when code imports com.jmathanim, extends Scene2D, or the user wants an animated video rendered with JMathAnim in Java: explainers, math and diagram videos, data stories, marketing clips, vertical shorts. Covers layout, text, narration with any text-to-speech engine, timing, motion design, charts, live counters, and the library's silent-failure bugs in 1.5.1. Not for Python Manim."
 license: Apache-2.0. See LICENSE and NOTICE in this folder.
 ---
 
