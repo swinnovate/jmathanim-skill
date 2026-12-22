@@ -20,7 +20,7 @@ import java.util.stream.Stream;
  *
  * Run it from the repository root. Needs Java 17+ and Maven on PATH (or MVN=/path/to/mvn); nothing
  * else. Renders at 640x360 (-Dpreview=true) with the safe-area audit on (-Daudit=true). say() uses
- * tests/FakeTts.java, a free, deterministic stand-in voice, whatever JMATHANIM_TTS is set to.
+ * tests/FakeTts.java, a free, deterministic stand-in voice.
  * An example fails when:
  *   - the build prints any warning (examples must not teach deprecated API),
  *   - the run crashes or writes no mp4,

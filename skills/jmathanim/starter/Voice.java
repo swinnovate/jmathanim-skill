@@ -22,7 +22,7 @@ import java.util.regex.Pattern;
 /**
  * Text to WAV for {@link StarterScene#say}. Pure Java: no Python, no scripts to copy.
  *
- * <p>Pick the engine with {@code -Dtts=...} (or the JMATHANIM_TTS environment variable):
+ * <p>Pick the engine with {@code -Dtts=...}:
  * <ul>
  *   <li>{@code kokoro}: free, offline, natural, on Windows, macOS and Linux. Kokoro through
  *       sherpa-onnx. The first use downloads sherpa-onnx (about 10 MB) and the model (132 MB) once
@@ -33,24 +33,24 @@ import java.util.regex.Pattern;
  *       file holding the line and {@code {out}} the WAV to write. Use it for any other engine,
  *       such as a cloud voice: rules/timing-and-beats.md shows how.</li>
  * </ul>
- * {@code -Dtts.voice=...} picks the voice (JMATHANIM_TTS_VOICE) and {@code -Dtts.rate=1.1} the
- * speed (JMATHANIM_TTS_RATE; 1.0 is each engine's normal pace).
+ * {@code -Dtts.voice=...} picks the voice and {@code -Dtts.rate=1.1} the speed (1.0 is each
+ * engine's normal pace). Settings come only from these -D flags, never from environment variables.
  */
 final class Voice {
 
     private Voice() {}
 
-    /** The engine, from -Dtts or JMATHANIM_TTS; "" when unset. */
+    /** The engine, from -Dtts; "" when unset. */
     static String engine() {
-        return setting("tts", "JMATHANIM_TTS", "");
+        return setting("tts", "");
     }
 
     static String voice() {
-        return setting("tts.voice", "JMATHANIM_TTS_VOICE", "");
+        return setting("tts.voice", "");
     }
 
     static double rate() {
-        String r = setting("tts.rate", "JMATHANIM_TTS_RATE", "1.0");
+        String r = setting("tts.rate", "1.0");
         try {
             return Double.parseDouble(r);
         } catch (NumberFormatException e) {
@@ -58,9 +58,8 @@ final class Voice {
         }
     }
 
-    private static String setting(String property, String env, String fallback) {
+    private static String setting(String property, String fallback) {
         String v = System.getProperty(property);
-        if (v == null || v.isBlank()) v = System.getenv(env);
         return v == null || v.isBlank() ? fallback : v.trim();
     }
 
@@ -337,14 +336,14 @@ final class Voice {
             Files.writeString(done, SHERPA);
         }
 
-        /** JMATHANIM_KOKORO_DIR, or ~/.jmathanim/tts/kokoro-...; downloaded there on first use. */
+        /** -Dtts.kokoroDir, or ~/.jmathanim/tts/kokoro-...; downloaded there on first use. */
         private static Path modelDir() throws Exception {
-            String configured = System.getenv("JMATHANIM_KOKORO_DIR");
+            String configured = System.getProperty("tts.kokoroDir");
             Path dir = configured != null && !configured.isBlank() ? Paths.get(configured.trim()) : home().resolve(MODEL);
             if (complete(dir)) return dir;
             if (configured != null && !configured.isBlank())
-                throw new IllegalStateException("JMATHANIM_KOKORO_DIR=" + dir + " does not hold the Kokoro model (needs "
-                        + String.join(", ", REQUIRED) + "). Unset it to download the model automatically.");
+                throw new IllegalStateException("-Dtts.kokoroDir=" + dir + " does not hold the Kokoro model (needs "
+                        + String.join(", ", REQUIRED) + "). Leave it out to download the model automatically.");
             Path archive = fetch(MODEL_URL, dir.getParent(), MODEL_SHA256);
             System.out.println("Unpacking the Kokoro model ...");
             // The system tar: built into Windows 10 and later, macOS and Linux, and it reads .tar.bz2.

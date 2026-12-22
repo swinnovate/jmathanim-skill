@@ -220,7 +220,7 @@ public abstract class StarterScene extends Scene2D {
 
     /**
      * Speak {@code text}, play it and start a beat as long as the clip. The voice comes from
-     * {@code -Dtts=...} or the JMATHANIM_TTS environment variable: {@code kokoro} (free, offline,
+     * {@code -Dtts=...}: {@code kokoro} (free, offline,
      * any OS), {@code say} (macOS), {@code windows}, or any command line with {@code {text}} and
      * {@code {out}} placeholders, such as a cloud voice. {@code -Dtts.voice} and
      * {@code -Dtts.rate} pick the voice and speed. See {@link Voice}.

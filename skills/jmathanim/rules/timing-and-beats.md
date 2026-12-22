@@ -39,7 +39,7 @@ endBeat();
 
 ## Choosing a voice
 
-The voices are built into the starter (`starter/Voice.java`), in Java: nothing else to install. Pick one per run with `-Dtts=...`, or once per machine with the `JMATHANIM_TTS` environment variable:
+The voices are built into the starter (`starter/Voice.java`), in Java: nothing else to install. Pick one with `-Dtts=...` on every render command:
 
 | `-Dtts=` | voice | cost | needs |
 |---|---|---|---|
@@ -49,7 +49,7 @@ The voices are built into the starter (`starter/Voice.java`), in Java: nothing e
 | any command line | a cloud voice (ElevenLabs, Google Chirp 3, OpenAI, Azure), Piper, anything else | varies | a command in which `{text}` becomes a UTF-8 file holding the line and `{out}` the WAV to write. It runs without a shell, from the scene's working directory, so use absolute paths. The output must be WAV. See "Adding a cloud voice" below |
 
 - **Default to `kokoro`.** It is free, works on every desktop OS, and sounds natural. When the user wants a cloud voice, add one as the next section shows.
-- **Voice and speed:** `-Dtts.voice=...` and `-Dtts.rate=1.1` (or `JMATHANIM_TTS_VOICE`, `JMATHANIM_TTS_RATE`). The rate is a multiplier on each engine's normal pace. Voices: for `kokoro`, `af_heart` (default) or `af_bella` are the most natural, then `af_nicole`, `bf_emma`, `am_michael`, `bm_george`; for `say`, a macOS voice name. A command doesn't receive these settings: put its voice and speed in the command itself.
+- **Voice and speed:** `-Dtts.voice=...` and `-Dtts.rate=1.1`. The rate is a multiplier on each engine's normal pace. Voices: for `kokoro`, `af_heart` (default) or `af_bella` are the most natural, then `af_nicole`, `bf_emma`, `am_michael`, `bm_george`; for `say`, a macOS voice name. A command doesn't receive these settings: put its voice and speed in the command itself.
 - **Clips are cached** in `media/voice/`, keyed by the engine (for a command, the whole command line), voice, speed and text. Re-rendering costs nothing; changing a line regenerates only that line.
 - **With no voice set, or with `-Dtts=off`,** nothing is spoken. Each beat then lasts as long as the line takes to read at 2.5 words per second. Iterate on visuals this way, then render with a voice at the end.
 
