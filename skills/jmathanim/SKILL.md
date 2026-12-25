@@ -12,7 +12,7 @@ JMathAnim renders 2D animations to MP4 from Java code (`Scene2D`, `play.*`). Thi
 
 1. Read the rule files for what the scene uses (table below). Always read `rules/known-bugs.md`.
 2. Extend `starter/StarterScene.java` (copy it and `starter/Voice.java` into the project; for a new project, copy `starter/pom.xml` too, as `rules/setup.md` describes). Call `configure(dark)` in `setupSketch()`, and start the scene with `render(new X())`.
-3. Plan in beats: one idea per beat, each with its own narration line. Write the whole script first and check its length (`rules/timing-and-beats.md`). Read `rules/motion-design.md` for what makes a beat watchable.
+3. Plan in beats: one idea per beat, each with its own narration line. Write the whole script first and check its length (`rules/timing-and-beats.md`). **Write it as an explanation, not a list of claims:** open with the question the video answers, explain each term before using it, give the reason for every step, and narrate in complete sentences (`rules/motion-design.md`, "Writing the explanation"). Read the rest of `rules/motion-design.md` for what makes a beat watchable.
 
 **Preserve the user's edits.** If a scene file changed since you last read it, assume the change is intentional: re-read it and build on it. Never overwrite it with your earlier version. Ask if a change looks like a mistake.
 

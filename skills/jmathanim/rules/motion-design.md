@@ -12,6 +12,24 @@ You are making a **video, not a slide**. The viewer can't pause to read, and the
 6. **Big and few beats small and many.** Body text at 0.058 is the floor (see `text.md`). If a beat needs smaller text, it has too much on screen.
 7. **Motion has a job.** Every movement should explain something: where data goes, what changes, what's being compared. Don't bounce or spin for decoration.
 
+## Writing the explanation
+
+The narration teaches; the picture supports it. A viewer who doesn't already know the topic must be able to follow the voice alone, so write the script before the scene and check it against these rules.
+
+1. **Open with the question, not the answer.** The first lines say what we want to understand and why it's worth knowing. "We want to understand what the determinant of a matrix tells us. To get there, we first need to see what a matrix does." Not "The determinant measures area scaling."
+2. **Build the chain: each step says why it comes next.** Before introducing something, say what it's for. "To see where every point goes, it's enough to follow two arrows, because every vector is made from them." A step that only states a fact ("The first column says where î lands") leaves the viewer asking why we're looking at it.
+3. **Explain every term and symbol before using it, in words.** Say what it is, then name it: "the arrow of length one pointing right, which we call i hat". Never assume the viewer knows notation, jargon or an acronym, and never let the screen show a symbol the voice hasn't explained.
+4. **Complete sentences only.** Every narration line is a full sentence with a subject and a verb. Headline fragments ("First column: where î lands.", "Area: 6.") belong on screen, if anywhere, not in the voice. A short line is fine when it's still a sentence: "This is the input layer, where the pixels come in."
+5. **Give the reason, not just the result.** After showing something, say what it means or why it's true. "The area is now six, because the square was stretched three times across and twice up."
+6. **Context costs time; spend it.** If the script runs long, cut a topic, not the explanation of the ones you keep. A shorter video that's understood beats a complete one that isn't.
+
+### Label what you draw
+
+- **Every object that matters gets a label saying what it is**, with its value when it has one: "î = (1, 0)", not just "î"; "area = 1", not a bare number. The viewer should never have to guess which arrow, shape or line is which.
+- **Relabel when it changes.** When an animation moves or transforms a labelled object, update the label to match: after a matrix A acts, the arrow that was "î = (1, 0)" becomes "A î = (3, 0)".
+- **Label the scale.** A grid or axes that the viewer must read lengths from need unit numbers.
+- Labels use body size or larger (`text.md`), sit beside the object without covering it, and stay readable while it moves (`shapes-and-styling.md`, Layers).
+
 ## Easing: how motion accelerates
 
 Every animation maps time (0→1) to progress (0→1) through a curve, its *lambda*. The defaults differ by type (verified):
