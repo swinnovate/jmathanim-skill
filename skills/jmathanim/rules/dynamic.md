@@ -20,8 +20,9 @@ play.run(ScalarAnimation.make(STANDARD, 7, 5, slots.getArg(0)),     // 7 → 5
          ScalarAnimation.make(STANDARD, 4, 2, slots.getArg(1)));    // 4 → 2, at the same time
 ```
 
-- `LatexMathObject.make("$T = {#0}$")` works the same way with `getArg(0)`. Its default format is `0.00`. On LaTeX, `getArgumentFormat(0)` returns null.
+- `LatexMathObject.make("$T = {#0}$")` works the same way with `getArg(0)`. Its default format is `0.00`. `getArgumentFormat(0)` returns null until you set one, on both classes, so set it before reading it.
 - **Don't use `JMNumber`.** On 1.5.1 it shows one frozen glyph while its value changes (see `known-bugs.md`).
+- **Change a counter only with `play.scalar` / `ScalarAnimation`, or redraw it yourself.** `t.getArg(0).setValue(v)` from code changes the number but not the drawn text: in an updater without `dependingOn` it never redraws, and with it, it redraws a frame late and ends a step behind. Call `t.performMathObjectUpdateActions()` right after `setValue` (below). Probe: `examples/MoreKnownBugs.md`.
 - A plain-text counter is centred, so it grows both ways as digits are added. To keep its left edge still, re-align it from an updater (below).
 
 ## A value that drives other things
@@ -39,6 +40,7 @@ dot.registerUpdater(AlwaysUpdater.make(m -> {
 TextMathObject y = TextMathObject.make("{#0}", BODY).setFont(FONT);
 y.registerUpdater(AlwaysUpdater.make(m -> {
     y.getArg(0).setValue(g.getFunctionValue(x.getValue()));
+    y.performMathObjectUpdateActions();                                           // redraw the number now
     m.stack().withGaps(0.03).withDestinyAnchor(AnchorType.UPPER).toObject(dot);   // stays above the dot
     return true;
 }).dependingOn(x));
@@ -48,6 +50,7 @@ play.scalar(LONG, -1.5, 1.5, x);
 
 - The updater must `return true`.
 - `dependingOn(x)` makes it rerun when `x` changes. Without it, it runs every frame anyway.
+- **A counter set in an updater needs `performMathObjectUpdateActions()`** after `setValue`, as above, or its text shows a stale number (see Counters).
 - `obj.unregisterUpdater(u)` stops one; keep a reference to `u`.
 
 ## Shapes that change every frame

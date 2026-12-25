@@ -97,6 +97,7 @@ An explicit `.setThickness(n)` after `.scale()` always wins.
 Later-added objects draw on top. `setLayer(n)` overrides that: higher numbers are on top and the default is 0.
 - Put labels and tips on layer 1 so a fill never covers them.
 - Put backgrounds on layer −1.
+- **`Commands.setColor` resets the layer to 0** on every object it recolours, from its first frame. A background on −1 that you recolour then draws in add order, often over labels added before it; a label on 1 that you recolour can sink under a fill. Call `setLayer` again right after the `setColor` animation (`known-bugs.md`).
 - Within one layer, use `bringToFront()` / `sendToBack()`.
 - **Nested filled boxes: the outermost goes at the back.** A container drawn after the boxes inside it hides all of them, with their labels if those share its layer. If you build inner-first, give each outer level a lower layer, for example `setLayer(-depth)`, where the outermost has the largest depth.
 

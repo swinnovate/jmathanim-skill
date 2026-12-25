@@ -71,9 +71,10 @@ public class Dynamic extends StarterScene {
             m.moveTo(Vec.to(x.getValue(), g.getFunctionValue(x.getValue())));
             return true;
         }).dependingOn(x));
-        TextMathObject y = TextMathObject.make("{#0}", BODY).setFont(FONT);
+        TextMathObject y = TextMathObject.make("{#0}", BODY).setFont(FONT).setArgumentFormat(0, "0.00");
         y.registerUpdater(AlwaysUpdater.make(m -> {
             y.getArg(0).setValue(g.getFunctionValue(x.getValue()));
+            y.performMathObjectUpdateActions();   // redraw now: on its own the text lags a frame (known-bugs.md)
             m.stack().withGaps(0.03).withDestinyAnchor(AnchorType.UPPER).toObject(dot);
             return true;
         }).dependingOn(x));
@@ -83,10 +84,11 @@ public class Dynamic extends StarterScene {
         add(g, trail, dot, y);
         play.scalar(LONG, -1.5, 1.5, x);
         Vec first = trail.getPath().get(0).getV();
-        System.out.printf("CHECK %s dot ended at (%.2f, %.2f), label above it: %s, trail starts at (%.2f, %.2f)%n",
+        String want = y.getArgumentFormat(0).format(g.getFunctionValue(x.getValue()));
+        System.out.printf("CHECK %s dot ended at (%.2f, %.2f), label above it shows %s (want %s), trail starts at (%.2f, %.2f)%n",
                 Math.abs(dot.getCenter().getX() - 1.5) < 0.01 && y.getBoundingBox().ymin > dot.getBoundingBox().ymax
-                        && Math.abs(first.getX() + 1.5) < 0.01 ? "ok" : "FAIL",
-                dot.getCenter().getX(), dot.getCenter().getY(), y.getText(), first.getX(), first.getY());
+                        && y.getText().equals(want) && Math.abs(first.getX() + 1.5) < 0.01 ? "ok" : "FAIL",
+                dot.getCenter().getX(), dot.getCenter().getY(), y.getText(), want, first.getX(), first.getY());
         remove(g, trail, dot, y);
 
         // Continuous motion: half a turn a second, through a plain wait.

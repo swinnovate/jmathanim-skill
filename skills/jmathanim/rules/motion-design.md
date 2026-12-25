@@ -42,7 +42,7 @@ The order and `setUseObjectState(false)` matter. Without them the fade is silent
 
 ## Focus: dim the rest
 
-The cheapest way to direct attention is to grey out everything else, then restore it:
+The cheapest way to direct attention is to grey out everything else, then restore it. `Commands.setColor` resets each object's layer to 0, so re-apply `setLayer` to anything that was on another layer (`shapes-and-styling.md`):
 
 ```java
 playAnimation(Commands.setColor(QUICK, JMColor.parse("#BBBBBB"), JMColor.parse("#BBBBBB"), others));

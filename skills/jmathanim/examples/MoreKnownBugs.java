@@ -9,6 +9,8 @@ import com.jmathanim.enums.AnchorType;
 import com.jmathanim.mathobjects.MathObject;
 import com.jmathanim.mathobjects.shapes.Shape;
 import com.jmathanim.mathobjects.text.TextMathObject;
+import com.jmathanim.mathobjects.updaters.AlwaysUpdater;
+import com.jmathanim.styling.JMColor;
 import java.util.ArrayList;
 import java.util.List;
 import starter.StarterScene;
@@ -17,7 +19,8 @@ import starter.StarterScene;
  * rules/known-bugs.md, rules/layout.md and rules/animation.md: probes for traps found while
  * building a timeline short. Prints which anchors setToAnchor accepts, whether a flagged fade on
  * a second object shows up, how tall a sliver gets while it morphs into a bar, and whether
- * scaling about the left edge keeps that edge fixed.
+ * scaling about the left edge keeps that edge fixed. Also: whether a {#0} counter set from an
+ * updater redraws, and whether Commands.setColor keeps an object's layer.
  */
 public class MoreKnownBugs extends StarterScene {
 
@@ -109,6 +112,43 @@ public class MoreKnownBugs extends StarterScene {
         System.out.printf("CHECK %s Transform removed its source (%s); fading it out later shows it again: %s; after remove(): %s; fading only what is on stage: %s%n",
                 srcGone && naive && afterRemove && !filtered ? "ok" : "changed", srcGone ? "yes" : "no", naive ? "yes" : "no",
                 afterRemove ? "yes" : "no", filtered ? "shows it" : "does not");
+        clear();
+
+        // 7. A {#0} counter whose value an updater sets each frame from another object
+        Shape mover = Shape.circle().scale(0.03).moveTo(Vec.to(-1.5, -0.6));
+        TextMathObject alone = counterFollowing(mover, 0.3, false, false);
+        TextMathObject depending = counterFollowing(mover, 0, true, false);
+        TextMathObject redrawn = counterFollowing(mover, -0.3, false, true);
+        add(mover, alone, depending, redrawn);
+        play.run(Commands.shift(STANDARD, 3, 0, mover));
+        waitSeconds(0.5);
+        String want = String.valueOf(Math.round(100 * mover.getCenter().getX()));
+        System.out.printf("CHECK %s counter set in an updater, value %s: alone shows '%s', with dependingOn '%s' (a frame behind), with performMathObjectUpdateActions() '%s'%n",
+                !alone.getText().equals(want) && !depending.getText().equals(want) && redrawn.getText().equals(want) ? "ok" : "changed",
+                want, alone.getText(), depending.getText(), redrawn.getText());
+        clear();
+
+        // 8. Commands.setColor and the layer: a shape put under text with setLayer(-1)
+        Shape under = Shape.square().scale(0.5).setFillColor("#CFE8D5").setLayer(-1);
+        int layerBefore = under.getLayer();
+        add(under);
+        play.run(Commands.setColor(QUICK, JMColor.parse("#C62828"), JMColor.parse("#F6D3D3"), under));
+        int layerAfter = under.getLayer();
+        System.out.printf("CHECK %s Commands.setColor resets the layer: %d before, %d after%n",
+                layerBefore == -1 && layerAfter == 0 ? "ok" : "changed", layerBefore, layerAfter);
+    }
+
+    /** "{#0}" showing 100 × mover's x, set from an updater: plain, with dependingOn(mover), or redrawn by hand. */
+    private TextMathObject counterFollowing(Shape mover, double y, boolean depend, boolean redraw) {
+        TextMathObject t = text("{#0}", BODY).setArgumentFormat(0, "0");
+        t.moveTo(Vec.to(1, y));
+        AlwaysUpdater u = AlwaysUpdater.make(m -> {
+            t.getArg(0).setValue(100 * mover.getCenter().getX());
+            if (redraw) t.performMathObjectUpdateActions();
+            return true;
+        });
+        t.registerUpdater(depend ? u.dependingOn(mover) : u);
+        return t;
     }
 
     private MathObject<?> watched;
