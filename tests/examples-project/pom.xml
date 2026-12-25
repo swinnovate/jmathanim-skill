@@ -46,8 +46,8 @@
                         <goals><goal>add-source</goal></goals>
                         <configuration>
                             <sources>
-                                <source>../../skills/jmathanim/starter</source>
-                                <source>../../skills/jmathanim/examples</source>
+                                <source>generated/starter</source>   <!-- extracted from the skill's pages by RunExamples -->
+                                <source>generated/examples</source>
                             </sources>
                         </configuration>
                     </execution>

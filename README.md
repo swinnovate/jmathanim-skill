@@ -13,18 +13,20 @@ A folder of instructions an AI coding agent loads to write animation videos in c
 
 The repo contains:
 
-- **`skills/jmathanim/`**: the skill itself. It includes its own `LICENSE` and `NOTICE`.
-  - `SKILL.md`: the file you read first, and the file an agent loads first. It explains the skill and points to the rule file for each topic.
-  - `rules/`: 14 topic files with the detailed rules.
-  - `starter/`: what a new project begins with:
-    - `StarterScene.java`: a base scene class to build on.
-    - `Voice.java`: the narration voices, in Java (Kokoro, macOS, Windows), and the hook for adding any other voice.
-    - `pom.xml`: a ready-to-use project file.
-  - `examples/`: 20 scenes that prove the rules work. They install with the skill, so the agent can read working code for each rule.
-- **`.claude-plugin/`**: the files that let Claude Code install the repository as a plugin.
+- **`plugin/`**: what gets installed. It includes its own `LICENSE`, `NOTICE` and `README.md`.
+  - `skills/jmathanim/`: the skill itself, also with its own `LICENSE` and `NOTICE`.
+    - `SKILL.md`: the file you read first, and the file an agent loads first. It explains the skill and points to the rule file for each topic.
+    - `rules/`: 14 topic files with the detailed rules.
+    - `starter/`: what a new project begins with, as Markdown pages whose code the agent writes out into the project, checking each file's SHA-256:
+      - `StarterScene.md`: a base scene class to build on (`StarterScene.java`).
+      - `Voice.md`: the narration voices, in Java (Kokoro, macOS, Windows), and the hook for adding any other voice (`Voice.java`).
+      - `maven-pom.md`: a ready-to-use project file (`pom.xml`).
+    - `examples/`: 20 scenes that prove the rules work, one Markdown page each. They install with the skill, so the agent can read working code for each rule.
+  - `.claude-plugin/`: the plugin's manifest and icon.
+- **`.claude-plugin/marketplace.json`**: lets Claude Code install the plugin straight from this repository.
 - **`tests/`**: what checks the skill; it is not installed.
   - `RunExamples.java` renders all the examples. Run it from the repository root with `java tests/RunExamples.java`. It re-checks every rule against the real library; run it after updating JMathAnim, after editing a rule, and before a release.
-  - `examples-project/`: the Maven project it builds them with. It compiles `starter/` and `examples/` straight from the skill folder, so there is one copy of each.
+  - `examples-project/`: the Maven project it builds them with. The runner extracts the code from the skill's pages into `examples-project/generated/` and compiles that, so what is tested is exactly what the agent copies. It also checks that each starter page states its code's true line count and SHA-256.
   - `FakeTts.java`: a free, offline stand-in voice for the tests (it writes a tone, 0.3 s per word).
 
 ## How was it made?
@@ -76,10 +78,10 @@ claude plugin install jmathanim-skill --marketplace swinnovate/jmathanim-skill -
 **Gemini CLI:** type this in a terminal:
 
 ```
-gemini skills install https://github.com/swinnovate/jmathanim-skill.git --path skills/jmathanim
+gemini skills install https://github.com/swinnovate/jmathanim-skill.git --path plugin/skills/jmathanim
 ```
 
-**Other agents, or by hand:** copy the `skills/jmathanim/` folder into a skills folder your agent reads:
+**Other agents, or by hand:** copy the `plugin/skills/jmathanim/` folder into a skills folder your agent reads:
 
 | Agent | One project | All projects |
 |---|---|---|
@@ -155,7 +157,7 @@ That says: build the project, run the scene class `demo.Hello`, render it small 
 
 ## What it downloads and sends
 
-The skill itself is text and Java source, and it collects nothing about you. When the agent renders a video, the project's code reaches the network only in these cases:
+The skill itself is Markdown text, with its Java code in fenced blocks, and it collects nothing about you. When the agent renders a video, the project's code reaches the network only in these cases:
 
 | When | What | From or to |
 |---|---|---|
@@ -179,7 +181,7 @@ Nothing else leaves your computer:
 
 ## How to contribute
 
-- A new rule must come with an example that proves it, in `skills/jmathanim/examples/`, and the tests must pass.
+- A new rule must come with an example that proves it, as a page in `plugin/skills/jmathanim/examples/`, and the tests must pass.
 
 ## Credits
 

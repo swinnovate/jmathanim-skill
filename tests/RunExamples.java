@@ -2,6 +2,8 @@ import java.io.IOException;
 import java.nio.charset.StandardCharsets;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.security.MessageDigest;
+import java.util.HexFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
@@ -14,6 +16,11 @@ import java.util.stream.Stream;
 
 /**
  * Compile and render every example scene, and fail if any rule they prove has stopped holding.
+ *
+ * The skill keeps its code inside Markdown pages (plugin/skills/jmathanim/examples/*.md and
+ * starter/*.md), one fenced block each. This runner extracts those blocks into
+ * tests/examples-project/generated/ and compiles that, so what is tested is exactly what the agent
+ * copies. It also checks that each starter page still states its block's true line count and SHA-256.
  *
  *     java tests/RunExamples.java              # all examples
  *     java tests/RunExamples.java TextBasics   # just one
@@ -33,7 +40,9 @@ public class RunExamples {
 
     static final Path ROOT = Path.of("").toAbsolutePath();
     static final Path EXAMPLES = ROOT.resolve("tests/examples-project");   // Maven project; writes media/ here
-    static final Path SOURCES = ROOT.resolve("skills/jmathanim/examples");
+    static final Path SKILL = ROOT.resolve("plugin/skills/jmathanim");
+    static final Path SOURCES = SKILL.resolve("examples");                       // one page per example
+    static final Path GENERATED = EXAMPLES.resolve("generated");                  // extracted code, compiled by the pom
     static final boolean WINDOWS = System.getProperty("os.name", "").toLowerCase().startsWith("windows");
 
     /** Probes that trigger library errors on purpose, and the errors they are allowed to log. */
@@ -51,17 +60,19 @@ public class RunExamples {
             System.err.println("Run this from the repository root: java tests/RunExamples.java");
             System.exit(2);
         }
-        // The skill folder is what people install, so it carries its own LICENSE and NOTICE. Keep them identical to the root copies.
-        for (String f : List.of("LICENSE", "NOTICE"))
-            if (Files.mismatch(ROOT.resolve(f), ROOT.resolve("skills/jmathanim/" + f)) != -1) {
-                System.err.println(f + " and skills/jmathanim/" + f + " differ: copy the root " + f + " into the skill folder");
-                System.exit(1);
-            }
+        // The plugin and the skill folder are what people install, so each carries its own LICENSE and NOTICE. Keep them identical to the root copies.
+        for (String dir : List.of("plugin/", "plugin/skills/jmathanim/"))
+            for (String f : List.of("LICENSE", "NOTICE"))
+                if (Files.mismatch(ROOT.resolve(f), ROOT.resolve(dir + f)) != -1) {
+                    System.err.println(f + " and " + dir + f + " differ: copy the root " + f + " there");
+                    System.exit(1);
+                }
+        if (!extractAll()) System.exit(1);
         List<String> wanted = new ArrayList<>(Arrays.asList(args));
         if (wanted.isEmpty())
             try (Stream<Path> s = Files.list(SOURCES)) {
-                s.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".java"))
-                        .map(n -> n.substring(0, n.length() - 5)).sorted().forEach(wanted::add);
+                s.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".md"))
+                        .map(n -> n.substring(0, n.length() - 3)).sorted().forEach(wanted::add);
             }
         if (!compileAll()) System.exit(1);
         int failed = 0;
@@ -95,6 +106,54 @@ public class RunExamples {
         }
         String out = new String(p.getInputStream().readAllBytes(), StandardCharsets.UTF_8);
         return new Result(p.waitFor(), out);
+    }
+
+    /** The code of a page's single fenced block, one "\n" after every line. */
+    static String codeBlock(Path page) throws IOException {
+        List<String> lines = Files.readAllLines(page, StandardCharsets.UTF_8);
+        int start = -1;
+        for (int i = 0; i < lines.size(); i++)
+            if (lines.get(i).startsWith("```") && lines.get(i).length() > 3) { start = i; break; }
+        if (start < 0) throw new IOException(page + ": no fenced code block");
+        StringBuilder code = new StringBuilder();
+        for (int i = start + 1; i < lines.size(); i++) {
+            if (lines.get(i).equals("```")) return code.toString();
+            code.append(lines.get(i)).append('\n');
+        }
+        throw new IOException(page + ": code block is never closed");
+    }
+
+    static final Pattern STATED = Pattern.compile("come out as (\\d+) lines with SHA-256 `([0-9a-f]{64})`");
+
+    /** Writes every example and starter block into GENERATED, and checks each starter page's stated size and hash. */
+    static boolean extractAll() throws Exception {
+        boolean ok = true;
+        Path ex = GENERATED.resolve("examples"), st = GENERATED.resolve("starter");
+        for (Path dir : List.of(ex, st)) {
+            if (Files.isDirectory(dir))
+                try (Stream<Path> old = Files.list(dir)) { for (Path f : old.toList()) Files.delete(f); }
+            Files.createDirectories(dir);
+        }
+        try (Stream<Path> s = Files.list(SOURCES)) {
+            for (Path page : s.filter(p -> p.toString().endsWith(".md")).sorted().toList()) {
+                String name = page.getFileName().toString().replace(".md", ".java");
+                Files.writeString(ex.resolve(name), codeBlock(page), StandardCharsets.UTF_8);
+            }
+        }
+        for (String[] f : new String[][] {{"StarterScene.md", "StarterScene.java"}, {"Voice.md", "Voice.java"}, {"maven-pom.md", null}}) {
+            Path page = SKILL.resolve("starter/" + f[0]);
+            String code = codeBlock(page);
+            Matcher m = STATED.matcher(Files.readString(page, StandardCharsets.UTF_8));
+            String hash = HexFormat.of().formatHex(MessageDigest.getInstance("SHA-256").digest(code.getBytes(StandardCharsets.UTF_8)));
+            long lines = code.chars().filter(c -> c == '\n').count();
+            if (!m.find() || Long.parseLong(m.group(1)) != lines || !m.group(2).equals(hash)) {
+                System.out.println("STARTER PAGE OUT OF DATE: starter/" + f[0] + " must state " + lines + " lines with SHA-256 `" + hash + "`");
+                ok = false;
+            }
+            if (f[1] != null) Files.writeString(st.resolve(f[1]), code, StandardCharsets.UTF_8);
+        }
+        if (ok) System.out.println("extracted the code from the skill's pages; starter pages state the right size and hash");
+        return ok;
     }
 
     static boolean compileAll() throws Exception {

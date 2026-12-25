@@ -8,9 +8,9 @@
   "plugins": [
     {
       "name": "jmathanim-skill",
-      "source": "./",
+      "source": "./plugin",
       "description": "Write, fix and review JMathAnim (Java) animation scenes: narrated explainers, math and diagram videos, charts, vertical shorts, with built-in voices and captions. Built for JMathAnim by David Gutiérrez Rubio.",
-      "version": "1.0.9",
+      "version": "1.1.0",
       "author": {
         "name": "Swinnovate Inc.",
         "url": "https://swinnovate.com"

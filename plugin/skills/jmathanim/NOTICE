@@ -1,0 +1,20 @@
+JMathAnim skill for AI coding agents
+Copyright 2026 Swinnovate Inc. (https://swinnovate.com)
+
+Contributors:
+  - Shwetha Mahendran
+  - Susinder Rajan Gulasekaran
+
+Built for JMathAnim, by David Gutiérrez Rubio, licensed under GPL-3.0:
+  https://codeberg.org/davidgutierrezrubio/jmathanim
+This skill does not include JMathAnim; Maven downloads it when a project is built.
+
+Third-party software that the skill downloads or uses when it runs (none of it is
+included in this repository):
+  - JMathAnim, by David Gutiérrez Rubio (GPL-3.0)
+  - JavaFX, by the OpenJFX project (GPL-2.0 with Classpath Exception)
+  - JavaCV and JavaCPP, by Samuel Audet and Bytedeco (Apache-2.0 or GPL-2.0 with
+    Classpath Exception), with FFmpeg built under the GPL
+  - sherpa-onnx, by the k2-fsa project (Apache-2.0)
+  - Kokoro-82M voice model, by hexgrad (Apache-2.0), in the sherpa-onnx package,
+    which also contains espeak-ng data (GPL-3.0)
