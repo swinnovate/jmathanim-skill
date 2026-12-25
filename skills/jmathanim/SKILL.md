@@ -52,6 +52,6 @@ JMathAnim renders 2D animations to MP4 from Java code (`Scene2D`, `play.*`). Thi
 
 1. Compile with `-Xlint:deprecation,rawtypes` (not `mvn -q`) and fix every warning.
 2. Render a preview: `-Dpreview=true -Daudit=true -Dtts=off`. It is silent and fast. Fix every `AUDIT` and `ERROR` line.
-3. Look at a contact sheet of frames (command in `rules/setup.md`). Check for overlaps, clipped text and anything missing. The audit looks only at the still moment at each `endBeat()`, so for swaps, hops and objects on paths, also take frames during the motion.
+3. Look at a contact sheet of frames (command in `rules/setup.md`). Check for overlaps, clipped text and anything missing. The audit looks only at the still moment at each `endBeat()`, so for swaps, hops, morphs and objects on paths, also take frames during the motion. Check that pieces meant to stay joined (a box's edges) stay joined, and that labels move with what they label.
 4. Render with the voice (`-Dtts=kokoro`, free; or a cloud voice the user asked for, added as `rules/timing-and-beats.md` shows), and at full size (`-Dsize=1080` or `720`), only when the preview is right. A video with no narration renders with `-Dsize=1080 -Dtts=off`; skip the volume check in step 5.
 5. Check the final render. The log must end with `Movie created at ...` and contain no `ERROR`. Then check the voice is really there: `ffmpeg -i video.mp4 -af volumedetect -vn -f null -` must report a `max_volume` well above −60 dB. Don't just check that an audio stream exists. JMathAnim writes one even when it is silent (about −91 dB).

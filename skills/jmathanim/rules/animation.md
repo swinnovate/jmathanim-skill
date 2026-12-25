@@ -104,6 +104,20 @@ playAnimation(Concatenate.make(WaitAnimation.make(QUICK), Commands.growIn(QUICK,
 
 After `play.transform(t, a, b)`, **`a` is removed and `b` is on stage**, exactly where `b` was placed. So position `b` first and animate `b` afterwards. To keep the original, transform a `copy()`.
 
+**During the morph, neither `a` nor `b` is drawn:** a moving copy is, and `a` stays hidden and still. So an updater that keeps a label beside `a` (or `b`) holds it still while the shape visibly moves. Keep the `Transform` (`Transform.make(...)`, not `play.transform`) and follow its copy, which `getIntermediateObject()` returns once the morph has started (null before):
+
+```java
+Transform morph = Transform.make(LONG, a, b);
+label.registerUpdater(AlwaysUpdater.make(m -> {
+    MathObject<?> drawn = morph.getIntermediateObject();   // the moving copy, while the morph runs
+    m.stack().withGaps(0.1).withDestinyAnchor(AnchorType.LOWER).toObject(drawn != null ? drawn : a);
+    return true;
+}));
+play.run(morph);
+```
+
+After the morph, point the updater at `b`.
+
 **Rectangle to rectangle bulges mid-morph, more the bigger the change.** Height reached mid-morph, as a multiple of the shapes' own, when the target is wider:
 
 | target is | 1.5× wider | 2× | 3× | 4× | 8× | a sliver grown to a bar |
