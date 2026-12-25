@@ -1,11 +1,13 @@
 package examples;
 
 import com.jmathanim.basic.Rect;
+import com.jmathanim.basic.Vec;
 import com.jmathanim.enums.AlignType;
 import com.jmathanim.enums.AnchorType;
 import com.jmathanim.enums.LayoutType;
 import com.jmathanim.mathobjects.MathObject;
 import com.jmathanim.mathobjects.compound.MathObjectGroup;
+import com.jmathanim.mathobjects.shapes.Shape;
 import com.jmathanim.mathobjects.text.TextMathObject;
 import java.io.ByteArrayOutputStream;
 import java.io.PrintStream;
@@ -52,6 +54,16 @@ public class VerticalShort extends StarterScene {
         System.out.printf("CHECK %s two-line heading: each line centred on screen, top at %.3f (safe top %.3f)%n",
                 centred && Math.abs(heading.getBoundingBox().ymax - safe.ymax) < 1e-6 ? "ok" : "FAIL",
                 heading.getBoundingBox().ymax, safe.ymax);
+
+        // coordinates-and-safe-area.md: the main content goes in the middle of the room left under the heading,
+        // not stacked against it. Stacked, a short chart leaves the lower half of the screen empty.
+        Rect room = Rect.make(safe.xmin, safe.ymin, safe.xmax, heading.getBoundingBox().ymin - 0.3);
+        Shape chart = Shape.rectangle(Vec.to(-1.4, -1), Vec.to(1.4, 1));
+        chart.stack().withDestinyAnchor(AnchorType.CENTER).toObject(room);
+        Rect chartBox = chart.getBoundingBox();
+        double gapAbove = room.ymax - chartBox.ymax, gapBelow = chartBox.ymin - room.ymin;
+        System.out.printf("CHECK %s content centred in the room under the heading: %.3f above, %.3f below%n",
+                Math.abs(gapAbove - gapBelow) < 1e-6 && gapBelow > 0 ? "ok" : "FAIL", gapAbove, gapBelow);
 
         // text.md: LaTeX on 9:16 is 2.5 times the 16:9 scales, so its letters match the V_ text sizes.
         StringBuilder pairs = new StringBuilder();

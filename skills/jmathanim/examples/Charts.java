@@ -45,7 +45,9 @@ public class Charts extends StarterScene {
         axes.setXAxisRange(-1.8, 1.8).setYAxisRange(-0.8, 0.8);
         axes.generatePrimaryXTicks(-1.5, 1.5, 0.5);
         axes.generatePrimaryYTicks(-0.5, 0.5, 0.5);
-        axes.addXTicksLegend("$\\tfrac{1}{4}$", 0.25, TickType.PRIMARY);
+        axes.addXTicksLegend("$\\displaystyle\\frac{1}{4}$", 0.25, TickType.PRIMARY);   // \tfrac sets it at 0.64 size
+        for (TickAxes t : axes.getXticks()) t.getLegend().scale(1.6);   // tick labels start under the text minimum
+        for (TickAxes t : axes.getYticks()) t.getLegend().scale(1.6);
         FunctionGraph wave = FunctionGraph.make(x -> 0.5 * Math.sin(Math.PI * x), -1.5, 1.5);
         wave.setDrawColor("#1F6FB2").setThickness(4);
         beat(3);
@@ -97,13 +99,24 @@ public class Charts extends StarterScene {
         double tickH = firstTick.getLegend().getHeight();
         for (TickAxes t : data.getXticks()) t.getLegend().scale(1.6);
         for (TickAxes t : data.getYticks()) t.getLegend().scale(1.6);
-        data.getYticks().get(0).setLegendVisible(false);   // the y "0" would sit on the x "0"
         beat(3);
         play.fadeIn(QUICK, data);
         playAnimation(ShowCreation.make(STANDARD, dots).addDelayEffect(0.5));
-        System.out.printf("CHECK %s tick labels %.3f high (under the 0.050 minimum), %.3f after scale(1.6) and a fade; hidden one stays hidden: %s%n",
-                tickH < 0.05 && firstTick.getLegend().getHeight() > 0.055 && !data.getYticks().get(0).isLegendVisible() ? "ok" : "changed",
-                tickH, firstTick.getLegend().getHeight(), !data.getYticks().get(0).isLegendVisible());
+        System.out.printf("CHECK %s tick labels %.3f high (under the 0.050 minimum), %.3f after scale(1.6) and a fade%n",
+                tickH < 0.05 && firstTick.getLegend().getHeight() > 0.055 ? "ok" : "changed", tickH, firstTick.getLegend().getHeight());
+        // generatePrimary*Ticks never makes a tick at 0, so getYticks().get(0) is the 10, not a 0 to hide.
+        StringBuilder yValues = new StringBuilder();
+        boolean allShown = true, noZero = true;
+        for (TickAxes t : data.getYticks()) {
+            double y = data.getYScale().toData(t.getTick().getCenter().getY());
+            yValues.append(String.format(" %.0f", y));
+            allShown &= t.isLegendVisible();
+            noZero &= Math.abs(y) > 1e-6;
+        }
+        System.out.printf("CHECK %s y ticks%s: no tick at 0, every label shown%n", allShown && noZero ? "ok" : "FAIL", yValues);
+        double quarterH = axes.getXticks().stream().mapToDouble(t -> t.getLegend().getHeight()).min().orElse(0);
+        System.out.printf("CHECK %s smallest x tick label on the sine chart %.3f high (the 1/4 included; minimum 0.050)%n",
+                quarterH >= 0.05 ? "ok" : "FAIL", quarterH);
         endBeat();
         beat(2);
         play.showCreation(STANDARD, fit);

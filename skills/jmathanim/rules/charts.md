@@ -28,7 +28,7 @@ Axes axes = Axes.make();
 axes.setXAxisRange(-1.8, 1.8).setYAxisRange(-0.8, 0.8);            // segments, not lines across the view
 axes.generatePrimaryXTicks(-1.5, 1.5, 0.5);                        // start, end, step
 axes.generatePrimaryYTicks(-0.5, 0.5, 0.5);
-axes.addXTicksLegend("$\\tfrac{1}{4}$", 0.25, TickType.PRIMARY);   // one extra tick with a LaTeX label
+axes.addXTicksLegend("$\\displaystyle\\frac{1}{4}$", 0.25, TickType.PRIMARY);   // one extra tick with a LaTeX label, full size
 axes.setXAxisLabel("x");                                           // LaTeX, drawn just past the range end
 play.fadeIn(QUICK, axes);
 ```
@@ -38,7 +38,8 @@ play.fadeIn(QUICK, axes);
 - To style the parts, use:
   - `getxAxis()` and `getyAxis()` for the axis lines;
   - each `TickAxes` in `getXticks()`, through its `getTick()` and `getLegend()`.
-- **Tick labels come out 0.038 high**, below the 0.050 minimum for text. Scale them up: `for (TickAxes t : axes.getXticks()) t.getLegend().scale(1.6);` gives body size, and it sticks. `setLegendVisible(false)` hides one, for example where the curve crosses it.
+- **Tick labels come out 0.038 high**, below the 0.050 minimum for text. Scale them up: `for (TickAxes t : axes.getXticks()) t.getLegend().scale(1.6);` gives body size, and it sticks. `setLegendVisible(false)` hides one, for example where the curve crosses it. Scale a custom LaTeX label too, and write a fraction in it as `\\displaystyle\\frac`: `\\tfrac` or a plain `\\frac` is set at 0.64 size, too small to read.
+- **`generatePrimaryXTicks` and `generatePrimaryYTicks` never make a tick at 0.** From 0 to 40 by 10 gives 10, 20, 30, 40, so `getYticks().get(0)` is the 10. There is no 0 label to hide where the axes meet.
 
 ## Function graphs
 

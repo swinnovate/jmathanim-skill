@@ -51,6 +51,8 @@ Render with `-Dvertical=true`. The view is 4 × 7.11, and one unit is 270 px on 
 | bottom | y ≥ −2.148 | title, channel and subscribe cover the bottom 19.8% |
 | top | y ≤ 3.200 | the top bar covers about 5% |
 
+**Centre the main content in the room under the heading.** The safe box is lopsided on purpose (5% off the top, 19.8% off the bottom), so its middle is 0.53 above the screen's. Put the heading at the top of the safe area, then centre the chart, diagram or card in what is left: `Rect room = Rect.make(safe.xmin, safe.ymin, safe.xmax, heading.getBoundingBox().ymin - 0.3); chart.stack().withDestinyAnchor(AnchorType.CENTER).toObject(room);`. Stacking it straight under the heading leaves the lower half of the screen empty. Content that fills the room needs neither.
+
 So the safe box is 3.22 units (870 px) wide and **centred**. Keep the margin the same on both sides. A box that only cut the right side would put its centre left of the screen's centre, and every title, CTA, or centred group aligned to it would sit visibly left. Reels and TikTok cover more of the bottom (up to about 35%), and no platform publishes an official spec. If you cross-post, keep text higher still, and check the upload in each app's preview. Use the vertical text sizes in `text.md`. Example: `examples/VerticalShort.java`.
 
 With `-Daudit=true`, `StarterScene` checks at every `endBeat()`. It prints an `AUDIT` line for every object outside these limits, for every pair of texts that overlap, and for text that is covered by a shape or has too little contrast with the shape behind it (`shapes-and-styling.md`). On a vertical video it uses the Shorts limits above.

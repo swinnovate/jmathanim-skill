@@ -363,16 +363,23 @@ final class Voice {
         /**
          * Download {@code url} into {@code dir} unless a copy with the right SHA-256 is already there.
          * The file is written under a temporary name and checked before it takes its real name.
+         * Java ignores the HTTPS_PROXY variable that curl reads: behind a proxy, pass
+         * -Dhttps.proxyHost and -Dhttps.proxyPort, which the default proxy selector uses.
          */
         private static Path fetch(String url, Path dir, String sha256) throws Exception {
             Path file = dir.resolve(url.substring(url.lastIndexOf('/') + 1));
             if (Files.exists(file) && sha256(file).equals(sha256)) return file;
             Files.createDirectories(dir);
             Path part = dir.resolve(file.getFileName() + ".part");
-            HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL).build();
-            HttpResponse<InputStream> r = http.send(HttpRequest.newBuilder(URI.create(url)).build(),
-                    HttpResponse.BodyHandlers.ofInputStream());
-            if (r.statusCode() != 200) throw new IOException("Download failed: HTTP " + r.statusCode() + " from " + url);
+            HttpClient http = HttpClient.newBuilder().followRedirects(HttpClient.Redirect.NORMAL)
+                    .proxy(java.net.ProxySelector.getDefault()).build();
+            HttpResponse<InputStream> r;
+            try {
+                r = http.send(HttpRequest.newBuilder(URI.create(url)).build(), HttpResponse.BodyHandlers.ofInputStream());
+            } catch (IOException e) {
+                throw new IOException(downloadHelp(url, file, sha256, "could not connect (" + e + ")"), e);
+            }
+            if (r.statusCode() != 200) throw new IOException(downloadHelp(url, file, sha256, "HTTP " + r.statusCode()));
             long total = r.headers().firstValueAsLong("content-length").orElse(-1), done = 0;
             System.out.printf("Downloading %s once (%s) ...", file.getFileName(), total >= 1_000_000 ? total / 1_000_000 + " MB" : total > 0 ? total / 1000 + " KB" : "size unknown");
             int lastTenth = -1;
@@ -395,6 +402,17 @@ final class Voice {
             }
             Files.move(part, file, StandardCopyOption.REPLACE_EXISTING);
             return file;
+        }
+
+        /** What to do when a download fails: proxy flags, or fetch the file by hand. */
+        private static String downloadHelp(String url, Path file, String sha256, String why) {
+            String proxy = System.getProperty("https.proxyHost");
+            return "Download failed: " + why + " from " + url + "\n"
+                    + (proxy == null
+                            ? "  Behind a proxy? Java does not read HTTPS_PROXY. Add -Dhttps.proxyHost=<host> -Dhttps.proxyPort=<port> to the command.\n"
+                            : "  Using the proxy " + proxy + ":" + System.getProperty("https.proxyPort", "443") + ".\n")
+                    + "  Or download it yourself and save it as " + file + "\n"
+                    + "  It must have SHA-256 " + sha256 + "; the next run checks it and carries on.";
         }
 
         private static String sha256(Path f) throws Exception {

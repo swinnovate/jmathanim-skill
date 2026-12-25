@@ -30,6 +30,8 @@ heading.align(safeArea(), AlignType.UPPER);        // top of the safe area
 heading.align(safeArea(), AlignType.HCENTER);      // centred on screen
 ```
 
+On 9:16, centre the main content in the room under the heading rather than stacking it there (`coordinates-and-safe-area.md`).
+
 This works on 16:9 and 9:16 alike. `toScreen(ScreenAnchor.UPPER)` is also centred, but on 9:16 it puts the heading above the safe area, under the platform's top bar. Example: `examples/VerticalShort.java`.
 
 ## align(): match one edge, leave the other axis alone
