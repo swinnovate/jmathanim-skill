@@ -21,7 +21,7 @@ The narration teaches; the picture supports it. A viewer who doesn't already kno
 3. **Explain every term and symbol before using it, in words.** Say what it is, then name it: "the arrow of length one pointing right, which we call i hat". Never assume the viewer knows notation, jargon or an acronym, and never let the screen show a symbol the voice hasn't explained.
 4. **Complete sentences only.** Every narration line is a full sentence with a subject and a verb. Headline fragments ("First column: where î lands.", "Area: 6.") belong on screen, if anywhere, not in the voice. A short line is fine when it's still a sentence: "This is the input layer, where the pixels come in."
 5. **Give the reason, not just the result.** After showing something, say what it means or why it's true. "The area is now six, because the square was stretched three times across and twice up."
-6. **Context costs time; spend it.** If the script runs long, cut a topic, not the explanation of the ones you keep. A shorter video that's understood beats a complete one that isn't.
+6. **Context costs time; spend it.** Don't shorten a video for its own sake. If it must fit a limit, cut a topic, not the explanation of the ones you keep: a video that's understood beats one that covers more.
 
 ### Label what you draw
 

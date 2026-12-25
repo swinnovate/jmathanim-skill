@@ -82,7 +82,8 @@ endBeat();
 
 ## Planning the narration
 
-- **Length:** voices speak about 2.3–3 words per second. A 90-second video is about 220–260 words. Write the script, render it silent, and check the total before polishing visuals. If it runs long, cut a topic, never the context that makes the rest understandable (`motion-design.md`, "Writing the explanation").
+- **Length follows the topic and the audience; there is no target length.** An explainer takes as long as the explanation needs, often several minutes. Only a platform cap is a hard limit (Shorts: 180 s), or a length the user asks for.
+- **Converting words to time:** voices speak about 2.3–3 words per second, so 100 words is about 35–45 seconds. Write the script, render it silent, and check the total before polishing visuals. If it must fit a limit, cut a topic, never the context that makes the rest understandable (`motion-design.md`, "Writing the explanation").
 - **Count the spoken form, not the caption.** Every spelled-out letter or digit is a word: "D N A" is three, "one zero one" is three. Scripts full of acronyms and numbers also speak slower: a natural voice at normal speed manages about 2.7 spoken words per second, or about 2.4 words of the caption, and about 3.1 and 2.75 at speed 1.1.
 
   The silent preview already counts the spoken form, at 2.5 words per second, so it runs only slightly long, typically under 10%. **For a hard cap (Shorts: 180 s), make the silent preview fit with room to spare**, including beat gaps and the end card. Otherwise choose the voice speed before the first paid render: the cache is keyed by the command, so changing the speed later re-synthesises every line.
