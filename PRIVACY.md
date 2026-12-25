@@ -1,6 +1,8 @@
 # Privacy policy: JMathAnim Skill
 
-This policy covers the `jmathanim-skill` plugin and agent skill published by Swinnovate Inc. at [github.com/swinnovate/jmathanim-skill](https://github.com/swinnovate/jmathanim-skill).
+Effective 24 December 2026
+
+This policy covers the `jmathanim-skill` plugin and agent skill published by Swinnovate Inc. at [github.com/swinnovate/jmathanim-skill](https://github.com/swinnovate/jmathanim-skill). The Swinnovate website has its own [privacy policy](https://swinnovate.com/privacy), which covers the website and email you send us.
 
 ## What Swinnovate collects
 
@@ -31,6 +33,14 @@ If you ask the agent to narrate with a cloud voice, such as ElevenLabs or Google
 
 The agent you use (for example Claude Code) has its own privacy policy, which covers what you type to it and the files it reads. This skill does not change it.
 
-## Questions and changes
+## Your rights
 
-Ask questions or report problems in the repository's [Issues](https://github.com/swinnovate/jmathanim-skill/issues). Changes to this policy are made in this file, so its history shows every change.
+Depending on where you live, you may have the right to access, correct or delete personal information we hold about you. Because the skill sends Swinnovate nothing, we hold none from using it. If you email us, the [website's privacy policy](https://swinnovate.com/privacy) covers that email.
+
+## Changes to this policy
+
+If the skill's handling of data changes, we will update this file and its effective date. Its history on GitHub shows every change.
+
+## Contact us
+
+Questions about this policy go to info@swinnovate.com. Report problems with the skill in the repository's [Issues](https://github.com/swinnovate/jmathanim-skill/issues).
