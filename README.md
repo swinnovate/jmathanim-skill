@@ -170,6 +170,8 @@ Nothing else leaves your computer:
 - `-Dtts="<command>"` runs the command you give it, and only that. If you ask the agent to add a cloud voice, that program sends each narration line to the provider you chose, with your account; it is written into your project, where you can read it.
 - Rendering, captions and burned-in captions run locally. The videos, voice clips (cached in `media/voice/`) and subtitle files stay in your project folder.
 
+The full privacy policy is in [`PRIVACY.md`](PRIVACY.md).
+
 ## Primary features
 
 - Explainers and diagrams: boxes, labels, arrows and connectors that stay attached when things move, braces, flowcharts, network graphs.
