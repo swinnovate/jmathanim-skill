@@ -140,7 +140,7 @@ public class RunExamples {
                 Files.writeString(ex.resolve(name), codeBlock(page), StandardCharsets.UTF_8);
             }
         }
-        for (String[] f : new String[][] {{"StarterScene.md", "StarterScene.java"}, {"Voice.md", "Voice.java"}, {"maven-pom.md", null}}) {
+        for (String[] f : new String[][] {{"StarterScene.md", "StarterScene.java"}, {"LayoutAudit.md", "LayoutAudit.java"}, {"BurnedCaptions.md", "BurnedCaptions.java"}, {"Voice.md", "Voice.java"}, {"maven-pom.md", null}}) {
             Path page = SKILL.resolve("starter/" + f[0]);
             String code = codeBlock(page);
             Matcher m = STATED.matcher(Files.readString(page, StandardCharsets.UTF_8));

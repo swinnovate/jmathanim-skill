@@ -26,7 +26,7 @@ The official manual has moved to Codeberg (davidgutierrezrubio.codeberg.page/jma
 
 Add `<compilerArgs><arg>-Xlint:deprecation,rawtypes</arg></compilerArgs>` to `maven-compiler-plugin`. It names every deprecated setter and every bare `MathObject` with its file and line (see `shapes-and-styling.md`).
 
-**New project:** the starter is three pages in `starter/`, each holding one file's code: `maven-pom.md` is the project's `pom.xml` (all of the above, ready to use), and `StarterScene.md` and `Voice.md` are `src/main/java/starter/StarterScene.java` and `Voice.java` (package `starter`). Write each code block out programmatically, never by retyping it, and check the line count and SHA-256 its page gives. Put your scenes beside them in their own package. Then:
+**New project:** the starter is five pages in `starter/`, each holding one file's code: `maven-pom.md` is the project's `pom.xml` (all of the above, ready to use), and `StarterScene.md`, `LayoutAudit.md`, `BurnedCaptions.md` and `Voice.md` are `src/main/java/starter/StarterScene.java`, `LayoutAudit.java`, `BurnedCaptions.java` and `Voice.java` (package `starter`). The four Java files go together: `StarterScene` needs the other three. Write each code block out programmatically, never by retyping it, and check the line count and SHA-256 its page gives. Put your scenes beside them in their own package. Then:
 
 ```bash
 mvn compile exec:java -Dexec.mainClass=video.MyScene -Dpreview=true -Dtts=off

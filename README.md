@@ -19,6 +19,7 @@ The repo contains:
     - `rules/`: 14 topic files with the detailed rules.
     - `starter/`: what a new project begins with, as Markdown pages whose code the agent writes out into the project, checking each file's SHA-256:
       - `StarterScene.md`: a base scene class to build on (`StarterScene.java`).
+      - `LayoutAudit.md` and `BurnedCaptions.md`: the layout audit and burned-in captions it uses (`LayoutAudit.java`, `BurnedCaptions.java`).
       - `Voice.md`: the narration voices, in Java (Kokoro, macOS, Windows), and the hook for adding any other voice (`Voice.java`).
       - `maven-pom.md`: a ready-to-use project file (`pom.xml`).
     - `examples/`: 20 scenes that prove the rules work, one Markdown page each. They install with the skill, so the agent can read working code for each rule.

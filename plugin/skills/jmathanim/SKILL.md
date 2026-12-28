@@ -11,7 +11,7 @@ JMathAnim renders 2D animations to MP4 from Java code (`Scene2D`, `play.*`). Thi
 ## Before writing a scene
 
 1. Read the rule files for what the scene uses (table below). Always read `rules/known-bugs.md`.
-2. Extend `StarterScene`. `starter/StarterScene.md` and `starter/Voice.md` hold the code for the project's `StarterScene.java` and `Voice.java`, and for a new project `starter/maven-pom.md` holds its `pom.xml`. Write each out exactly as its page says, as `rules/setup.md` describes. Call `configure(dark)` in `setupSketch()`, and start the scene with `render(new X())`.
+2. Extend `StarterScene`. `starter/StarterScene.md`, `starter/LayoutAudit.md`, `starter/BurnedCaptions.md` and `starter/Voice.md` hold the code for the project's `StarterScene.java`, `LayoutAudit.java`, `BurnedCaptions.java` and `Voice.java`, and for a new project `starter/maven-pom.md` holds its `pom.xml`. Write each out exactly as its page says, as `rules/setup.md` describes. Call `configure(dark)` in `setupSketch()`, and start the scene with `render(new X())`.
 3. Plan in beats: one idea per beat, each with its own narration line. Write the whole script first and check its length (`rules/timing-and-beats.md`). **Write it as an explanation, not a list of claims:** open with the question the video answers, explain each term before using it, give the reason for every step, and narrate in complete sentences (`rules/motion-design.md`, "Writing the explanation"). Read the rest of `rules/motion-design.md` for what makes a beat watchable.
 
 **Preserve the user's edits.** If a scene file changed since you last read it, assume the change is intentional: re-read it and build on it. Never overwrite it with your earlier version. Ask if a change looks like a mistake.
