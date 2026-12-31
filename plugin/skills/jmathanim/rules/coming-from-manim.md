@@ -24,7 +24,7 @@ JMathAnim covers most of what Manim does, under different names. **It is 2D only
 | `MovingCameraScene` | `play.zoomToRect`, `play.cameraShift` (built in) | `motion-design.md` |
 | `arrange`, `arrange_in_grid`, `next_to` | `setLayout(LayoutType...)`, `BoxLayout`, `stack().toObject()` | `layout.md` |
 | `ImageMobject`, `SVGMobject` | `JMImage`, `SVGImport.load` | `images-and-svg.md` |
-| `add_sound`, manim-voiceover | `playSound`, `StarterScene.say()` with any TTS | `timing-and-beats.md` |
+| `add_sound`, manim-voiceover | `playSound`, `StarterScene.say()` with the system voice, or `narrate()` with recorded clips | `timing-and-beats.md` |
 | rate functions | `setLambda(t -> ...)`, `UsefulLambdas` | `motion-design.md` |
 
 ## Recipes for the rest
@@ -59,4 +59,3 @@ playAnimation(Commands.rotate(STANDARD, 0.12, obj).setLambda(t -> Math.sin(6 * M
 - **Rich text inside one line** (`MarkupText`). Put several `TextMathObject`s in a row with `LayoutType.RIGHT`, or use LaTeX `\textbf`/`\textcolor`.
 - **Syntax-highlighted code.** Colour tokens by hand: one `TextMathObject` per token in a monospace font.
 
-Example: `examples/ManimEquivalents.md`.

@@ -125,7 +125,6 @@ label.stack().withDestinyAnchor(AnchorType.CENTER).toObject(bar);     // on the 
 - **Place a bar's label on the full-size bar, before you squash it**, then fade the label in after the bar grows. Adding it after the bar draws it on top.
 - **Keep labels readable on the fill.** White needs a dark fill. The audit reports a label below 3:1 contrast, and one hidden under a bar.
 
-Example: `examples/Timeline.md` (16:9). For a 9:16 short, the same code works against `safeArea()` with the `V_` text sizes.
 
 ## Also in the library, not covered here
 

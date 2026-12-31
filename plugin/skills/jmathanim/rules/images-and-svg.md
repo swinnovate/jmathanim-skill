@@ -52,4 +52,3 @@ It comes out in SVG units, often far off-screen until you move it. It may be mir
 
 Prefer redrawing a paper's figure as shapes over pasting it as an image. Shapes can be revealed, recoloured and animated piece by piece; a screenshot can only fade.
 
-Example: `examples/KnownBugs.md`. It generates its own PNG and SVG.

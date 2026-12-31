@@ -39,36 +39,23 @@ endBeat();
 
 ## Choosing a voice
 
-The voices are built into the starter (`Voice.java`, from `starter/Voice.md`), in Java: nothing else to install. Pick one with `-Dtts=...` on every render command:
+The voices are the ones built into the operating system, driven from the starter (`Voice.java`, from `starter/Voice.md`): nothing to install or download. Pick one with `-Dtts=...` on every render command:
 
-| `-Dtts=` | voice | cost | needs |
-|---|---|---|---|
-| `kokoro` | Kokoro, natural; runs on your machine | free, offline | nothing at build time: the first use downloads sherpa-onnx (about 10 MB) and the voice model (132 MB) once to `~/.jmathanim/tts/`, each checked against a pinned SHA-256. Windows, macOS and Linux, x64 and arm64; unpacking uses the system `tar` (built into Windows 10+) |
-| `say` | the macOS voice | free, offline | macOS |
-| `windows` | the Windows voice | free, offline, robotic | Windows |
-| any command line | a cloud voice (ElevenLabs, Google Chirp 3, OpenAI, Azure), Piper, anything else | varies | a command in which `{text}` becomes a UTF-8 file holding the line and `{out}` the WAV to write. It runs without a shell, from the scene's working directory, so use absolute paths. The output must be WAV. See "Adding a cloud voice" below |
+| `-Dtts=` | voice | needs |
+|---|---|---|
+| `say` | the macOS voice | macOS |
+| `windows` | the Windows voice (System.Speech), robotic | Windows |
+| `tone` | a placeholder tone as long as the line would take to speak | nothing; for timing a script, or on a system with no built-in voice |
+| `off`, or nothing | silent | nothing |
 
-- **Default to `kokoro`.** It is free, works on every desktop OS, and sounds natural. When the user wants a cloud voice, add one as the next section shows.
-- **Voice and speed:** `-Dtts.voice=...` and `-Dtts.rate=1.1`. The rate is a multiplier on each engine's normal pace. Voices: for `kokoro`, `af_heart` (default) or `af_bella` are the most natural, then `af_nicole`, `bf_emma`, `am_michael`, `bm_george`; for `say`, a macOS voice name. A command doesn't receive these settings: put its voice and speed in the command itself.
-- **If the Kokoro download fails,** the error says why. Java ignores the `HTTPS_PROXY` variable that curl reads, so behind a proxy (such as a sandboxed agent shell) add `-Dhttps.proxyHost=<host> -Dhttps.proxyPort=<port>` to the render command, taken from that variable. Or download the file it names yourself, save it at the path it prints, and render again: the file is used only if its SHA-256 matches.
-- **Clips are cached** in `media/voice/`, keyed by the engine (for a command, the whole command line), voice, speed and text. Re-rendering costs nothing; changing a line regenerates only that line.
+- **Use the system voice** of the user's computer: `say` on macOS, `windows` on Windows. For any other voice (a voice actor, a TTS tool the user already has), the user makes the WAV clips and the scene plays them with `narrate()`, below. The skill adds no other voice engine.
+- **Voice and speed:** `-Dtts.voice=...` and `-Dtts.rate=1.1`. The rate is a multiplier on each engine's normal pace. For `say`, the voice is a macOS voice name such as `Samantha`; for `windows`, an installed voice's name.
+- **Clips are cached** in `media/voice/`, keyed by the engine, voice, speed and text. Re-rendering costs nothing; changing a line regenerates only that line.
 - **With no voice set, or with `-Dtts=off`,** nothing is spoken. Each beat then lasts as long as the line takes to read at 2.5 words per second. Iterate on visuals this way, then render with a voice at the end.
-
-### Adding a cloud voice
-
-Only when the user asks for one. The skill ships no cloud voice, so write a small one for the user's project:
-
-1. **Ask first:** which provider and voice, and how the user wants to sign in: the provider's own command-line login, or a key they keep outside the project. Never write a key into the project's files, the scene, `pom.xml` or the `-Dtts` command, and never print it.
-2. **Write one single-file Java program** in the project, such as `tools/ElevenLabsVoice.java`, using only the JDK (`java.net.http`, `javax.sound.sampled`), so nothing is added to `pom.xml`. It takes two arguments, the text file and the WAV to write; reads the line as UTF-8; calls the provider's speech API; and writes a WAV to the second argument.
-3. **Get a WAV out.** Ask the provider for WAV or 16-bit PCM (Google: `LINEAR16`; ElevenLabs: a `pcm_` output format). Raw PCM has no header: wrap it with `AudioSystem.write` at the sample rate you asked for. Never write MP3 bytes to the `.wav` path.
-4. **Fail loudly.** On any error, print the provider's message and exit with a non-zero code. `say()` then stops the render and caches nothing, so a failed line is never saved as silence.
-5. **Plug it in** with an absolute path, and put the voice in the command so a new voice makes new clips: `-Dtts="java /abs/path/tools/ElevenLabsVoice.java {text} {out} <voice-id>"`.
-6. **Test one line** before rendering the whole video, and check it is audible (`ffmpeg ... volumedetect`, as in SKILL.md).
-7. **Tell the user** that each narration line is sent to the provider and billed per character. Clips are cached, so only new or changed lines cost anything; iterate with `-Dtts=off`.
 
 ### Recorded narration
 
-For clips already spoken (a voice actor, another TTS tool, a client's recording), use `narrate()` in place of `say()`. Everything else is the same: it plays the WAV and starts a beat exactly as long as it, and `endBeat()` ends the beat.
+For clips the user already has (a voice actor, a TTS tool they use, a client's recording), use `narrate()` in place of `say()`. Everything else is the same: it plays the WAV and starts a beat exactly as long as it, and `endBeat()` ends the beat.
 
 ```java
 narrate("clips/beat03.wav", "The AP replies after SIFS.");   // play it, beat = clip length, write the caption

@@ -104,7 +104,7 @@ mvn compile exec:java -Dexec.mainClass=demo.Hello -Dpreview=true -Daudit=true
 | `-Dvertical=true` | swaps width and height, for 9:16 shorts; then use `safeArea()` and the `V_` text sizes (`coordinates-and-safe-area.md`) |
 | `-Daudit=true` | at every `endBeat()`, prints an `AUDIT` line for anything outside the safe area, text overlapping text, text covered by a shape or low in contrast, a filled box hidden inside another, and an empty stage while the narrator is still talking |
 | `-Dtiming=true` | at every `endBeat()`, prints a `TIMING` line: the clip's length against the animations, and any overrun (`timing-and-beats.md`) |
-| `-Dtts=kokoro` / `say` / `windows` / `off`, or a command | the voice for `say()`; `-Dtts.voice` and `-Dtts.rate` pick the voice and speed. A command adds any other voice, such as a cloud one (see `timing-and-beats.md`) |
+| `-Dtts=say` / `windows` / `tone` / `off` | the voice for `say()`: the macOS or Windows system voice, a placeholder tone, or none; `-Dtts.voice` and `-Dtts.rate` pick the voice and speed (`timing-and-beats.md`) |
 | `-Dcaptions=burn` | after rendering, draws the captions into a copy, `media/<ClassName>_<height>_captioned.mp4`, and raises the bottom of the safe area so content stays clear of them (`timing-and-beats.md`) |
 
 - The video goes to `media/<ClassName>_<height>.mp4`, relative to the working directory.

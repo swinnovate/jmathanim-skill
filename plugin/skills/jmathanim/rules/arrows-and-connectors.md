@@ -93,7 +93,6 @@ For both kinds:
 - The label is outside every bounding box the library reports, so it can sink below the safe area unnoticed. `StarterScene`'s audit accounts for it.
 - The other types are `BRACKET`, `PARENTHESIS`, `LENGTH_ARROW` and `LENGTH_BRACKET`.
 
-Example: `examples/ArrowsAndConnectors.md`.
 
 ## Labels and marks on a shape
 
@@ -118,4 +117,3 @@ play.scalar(STANDARD, 0, 0.5, head);                                // slide it 
 - The default label is full-size LaTeX: `scale(0.5)` it.
 - A tip's position is only computed when it is first drawn. Before that, `getMarkLabelLocation()` reads (0, 0). Call `rebuildShape()` first if you need it.
 
-Example: `examples/ShapeLabels.md`.

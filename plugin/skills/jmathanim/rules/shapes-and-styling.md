@@ -106,7 +106,7 @@ Later-added objects draw on top. `setLayer(n)` overrides that: higher numbers ar
 The audit (`-Daudit=true`) reports three problems:
 - a label covered by a filled shape drawn on top of it;
 - a label whose colour is too close to the shape behind it;
-- a filled shape hidden entirely inside an opaque one drawn on top of it. It tests the shapes themselves, not their bounding boxes, so a strike-through slash over a label is fine. Example: `examples/TextOnShapes.md`.
+- a filled shape hidden entirely inside an opaque one drawn on top of it. It tests the shapes themselves, not their bounding boxes, so a strike-through slash over a label is fine.
 
 ## Reuse a look
 
@@ -133,4 +133,3 @@ Explainers need pictograms: a sun, a factory, a tree, a battery. Build each from
 
 `showCreation` traces a small filled shape's outline before filling it. On arrowheads, dots and other tiny parts, this flashes a stray outline, so fade them in instead.
 
-Example: `examples/ShapesAndStyle.md`.

@@ -70,7 +70,7 @@ playAnimation(Commands.setColor(QUICK, JMColor.parse(INK), JMColor.parse(INK), o
 
 ## Annotations: underline, marker, ring, box
 
-These are built from plain shapes measured from the target's bounding box (see `examples/MotionDesign.md`):
+These are built from plain shapes measured from the target's bounding box:
 
 | annotation | build | reveal |
 |---|---|---|
@@ -133,4 +133,3 @@ Use half runtimes, 1 s in all. At full `QUICK` each, the swap costs 2 s at the s
 - **Pick one transition style** for the video and stick with it.
 - **Don't transition inside a topic.** Evolve the scene instead: move, recolour, morph.
 
-Example: `examples/MotionDesign.md`. It prints the default-easing check.

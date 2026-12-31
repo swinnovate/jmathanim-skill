@@ -37,7 +37,7 @@ f.setLatex("$E^2 = (pc)^2 + (mc^2)^2$");      // replace content in place
 - `\jlmText{...}` puts plain words inside a formula: `"$v = \\jlmText{speed}$"`. Prefer it to `\text{...}`, which spaces a colon like math ("Example :  Two"); `\jlmText{Example: Two}` sets it as normal text.
 - **Leading spaces are dropped**, both in text mode and inside `\jlmText`. To indent, `shift()` the object.
 - To colour part of a formula without counting glyphs, use `"$\\jmtag{lhs}{a^2+b^2} = c^2$"` and then `f.getShapesOfTag("lhs").setColor("red")`. Don't put a tag across a structural boundary such as half of a `\frac`.
-- **Animating a tagged part adds a copy.** `getShapesOfTag()` returns the part as an object of its own. `Commands.highlight(QUICK, f.getShapesOfTag("lhs"))` works, but it leaves that object on stage, on top of the formula. Keep a reference and `remove()` it afterwards; the formula keeps its glyphs. Example: `examples/TextBasics.md`.
+- **Animating a tagged part adds a copy.** `getShapesOfTag()` returns the part as an object of its own. `Commands.highlight(QUICK, f.getShapesOfTag("lhs"))` works, but it leaves that object on stage, on top of the formula. Keep a reference and `remove()` it afterwards; the formula keeps its glyphs.
 
 ## Crossing out
 
@@ -126,4 +126,3 @@ lines.add(text(cur.toString(), BODY));
 
 Then stack the lines with `LayoutType.LLOWER` (see `layout.md`). Left-align body text; don't centre multi-line paragraphs.
 
-Example: `examples/TextBasics.md`.

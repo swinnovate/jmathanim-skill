@@ -2,7 +2,7 @@
 
 The base class every scene extends: sizes and themes, the safe area, beats and narration, captions, the layout audit, and workarounds for library bugs. It needs `LayoutAudit.java` and `BurnedCaptions.java` beside it, from the pages of the same names.
 
-Write the code block below to `src/main/java/starter/StarterScene.java` in the user's project, exactly as it is. Copy it out programmatically, taking every line between the opening and closing fence, rather than retyping it: a dropped or changed line breaks every scene. The file must come out as 474 lines with SHA-256 `fdcb19537d91fd435967d08be78ca651d23dcbe2c0c791414f2944421886846c`; if it doesn't, copy it again.
+Write the code block below to `src/main/java/starter/StarterScene.java` in the user's project, exactly as it is. Copy it out programmatically, taking every line between the opening and closing fence, rather than retyping it: a dropped or changed line breaks every scene. The file must come out as 473 lines with SHA-256 `5267e0cdcd5f0b553512bfea89183a7abcea09d8398d27d1bb70a1bbf3d31bac`; if it doesn't, copy it again.
 
 ```java
 package starter;
@@ -216,14 +216,13 @@ public abstract class StarterScene extends Scene2D {
         return seconds;
     }
 
-    /** Reading pace assumed when no TTS command is set: about 150 words a minute. */
+    /** Reading pace assumed when no voice is set: about 150 words a minute. */
     protected static final double WORDS_PER_SECOND = 2.5;
 
     /**
      * Speak {@code text}, play it and start a beat as long as the clip. The voice comes from
-     * {@code -Dtts=...}: {@code kokoro} (free, offline,
-     * any OS), {@code say} (macOS), {@code windows}, or any command line with {@code {text}} and
-     * {@code {out}} placeholders, such as a cloud voice. {@code -Dtts.voice} and
+     * {@code -Dtts=...}: {@code say} (macOS), {@code windows}, or {@code tone} (a placeholder as
+     * long as the line takes to speak). {@code -Dtts.voice} and
      * {@code -Dtts.rate} pick the voice and speed. See {@link Voice}.
      * Clips are cached in media/voice/ by engine, voice, speed and text, so re-renders cost nothing.
      * With no engine, or {@code -Dtts=off}, nothing is spoken and the beat lasts as long as the

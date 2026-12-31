@@ -6,6 +6,7 @@ import java.security.MessageDigest;
 import java.util.HexFormat;
 import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.Set;
@@ -17,7 +18,7 @@ import java.util.stream.Stream;
 /**
  * Compile and render every example scene, and fail if any rule they prove has stopped holding.
  *
- * The skill keeps its code inside Markdown pages (plugin/skills/jmathanim/examples/*.md and
+ * The skill keeps its code inside Markdown pages (plugin/skills/jmathanim/examples/*.md, examples/*.md and
  * starter/*.md), one fenced block each. This runner extracts those blocks into
  * tests/examples-project/generated/ and compiles that, so what is tested is exactly what the agent
  * copies. It also checks that each starter page still states its block's true line count and SHA-256.
@@ -27,7 +28,7 @@ import java.util.stream.Stream;
  *
  * Run it from the repository root. Needs Java 17+ and Maven on PATH (or MVN=/path/to/mvn); nothing
  * else. Renders at 640x360 (-Dpreview=true) with the safe-area audit on (-Daudit=true). say() uses
- * tests/FakeTts.java, a free, deterministic stand-in voice.
+ * -Dtts=tone, Voice.java's placeholder voice: free, deterministic, 0.3 s per word.
  * An example fails when:
  *   - the build prints any warning (examples must not teach deprecated API),
  *   - the run crashes or writes no mp4,
@@ -41,7 +42,8 @@ public class RunExamples {
     static final Path ROOT = Path.of("").toAbsolutePath();
     static final Path EXAMPLES = ROOT.resolve("tests/examples-project");   // Maven project; writes media/ here
     static final Path SKILL = ROOT.resolve("plugin/skills/jmathanim");
-    static final Path SOURCES = SKILL.resolve("examples");                       // one page per example
+    static final Path SOURCES = SKILL.resolve("examples");                       // the examples that ship with the skill
+    static final Path MORE = ROOT.resolve("examples");                           // the rest, kept in the repository only
     static final Path GENERATED = EXAMPLES.resolve("generated");                  // extracted code, compiled by the pom
     static final boolean WINDOWS = System.getProperty("os.name", "").toLowerCase().startsWith("windows");
 
@@ -60,20 +62,19 @@ public class RunExamples {
             System.err.println("Run this from the repository root: java tests/RunExamples.java");
             System.exit(2);
         }
-        // The plugin and the skill folder are what people install, so each carries its own LICENSE and NOTICE. Keep them identical to the root copies.
-        for (String dir : List.of("plugin/", "plugin/skills/jmathanim/"))
-            for (String f : List.of("LICENSE", "NOTICE"))
-                if (Files.mismatch(ROOT.resolve(f), ROOT.resolve(dir + f)) != -1) {
-                    System.err.println(f + " and " + dir + f + " differ: copy the root " + f + " there");
-                    System.exit(1);
-                }
+        // The plugin and the skill folder are what people install: keep their LICENSE and NOTICE identical to the root copies.
+        for (String f : List.of("plugin/LICENSE", "plugin/NOTICE", "plugin/skills/jmathanim/NOTICE")) {
+            String root = f.substring(f.lastIndexOf('/') + 1);
+            if (Files.mismatch(ROOT.resolve(root), ROOT.resolve(f)) != -1) {
+                System.err.println(f + " differs from the root " + root + ": copy the root one there");
+                System.exit(1);
+            }
+        }
         if (!extractAll()) System.exit(1);
         List<String> wanted = new ArrayList<>(Arrays.asList(args));
         if (wanted.isEmpty())
-            try (Stream<Path> s = Files.list(SOURCES)) {
-                s.map(p -> p.getFileName().toString()).filter(n -> n.endsWith(".md"))
-                        .map(n -> n.substring(0, n.length() - 3)).sorted().forEach(wanted::add);
-            }
+            for (Path page : examplePages())
+                wanted.add(page.getFileName().toString().replace(".md", ""));
         if (!compileAll()) System.exit(1);
         int failed = 0;
         for (String name : wanted) {
@@ -125,6 +126,16 @@ public class RunExamples {
 
     static final Pattern STATED = Pattern.compile("come out as (\\d+) lines with SHA-256 `([0-9a-f]{64})`");
 
+    /** Every example page, from the skill and from the repository's examples/, sorted by name. */
+    static List<Path> examplePages() throws IOException {
+        List<Path> pages = new ArrayList<>();
+        for (Path dir : List.of(SOURCES, MORE))
+            if (Files.isDirectory(dir))
+                try (Stream<Path> s = Files.list(dir)) { s.filter(p -> p.toString().endsWith(".md")).forEach(pages::add); }
+        pages.sort(Comparator.comparing(p -> p.getFileName().toString()));
+        return pages;
+    }
+
     /** Writes every example and starter block into GENERATED, and checks each starter page's stated size and hash. */
     static boolean extractAll() throws Exception {
         boolean ok = true;
@@ -134,11 +145,9 @@ public class RunExamples {
                 try (Stream<Path> old = Files.list(dir)) { for (Path f : old.toList()) Files.delete(f); }
             Files.createDirectories(dir);
         }
-        try (Stream<Path> s = Files.list(SOURCES)) {
-            for (Path page : s.filter(p -> p.toString().endsWith(".md")).sorted().toList()) {
-                String name = page.getFileName().toString().replace(".md", ".java");
-                Files.writeString(ex.resolve(name), codeBlock(page), StandardCharsets.UTF_8);
-            }
+        for (Path page : examplePages()) {
+            String name = page.getFileName().toString().replace(".md", ".java");
+            Files.writeString(ex.resolve(name), codeBlock(page), StandardCharsets.UTF_8);
         }
         for (String[] f : new String[][] {{"StarterScene.md", "StarterScene.java"}, {"LayoutAudit.md", "LayoutAudit.java"}, {"BurnedCaptions.md", "BurnedCaptions.java"}, {"Voice.md", "Voice.java"}, {"maven-pom.md", null}}) {
             Path page = SKILL.resolve("starter/" + f[0]);
@@ -180,9 +189,8 @@ public class RunExamples {
         Path landscape = EXAMPLES.resolve("media/" + name + "_360.mp4"), vertical = EXAMPLES.resolve("media/" + name + "_640.mp4");
         Files.deleteIfExists(landscape);
         Files.deleteIfExists(vertical);
-        String fakeTts = ROOT.resolve("tests/FakeTts.java").toString().replace('\\', '/');
         Result r = run(EXAMPLES, mvn(), "-B", "-q", "exec:java", "-Dexec.mainClass=examples." + name,
-                "-Dpreview=true", "-Daudit=true", "-Dtts=java " + fakeTts + " {text} {out}");
+                "-Dpreview=true", "-Daudit=true", "-Dtts=tone");
         List<String> problems = new ArrayList<>(), notes = new ArrayList<>();
         List<String> allowed = EXPECTED_ERRORS.getOrDefault(name, List.of());
         Pattern error = Pattern.compile("\\bERROR\\b|Exception");

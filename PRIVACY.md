@@ -1,6 +1,6 @@
 # Privacy policy: JMathAnim Skill
 
-Effective 24 December 2026
+Effective 30 December 2026
 
 This policy covers the `jmathanim-skill` plugin and agent skill published by Swinnovate Inc. at [github.com/swinnovate/jmathanim-skill](https://github.com/swinnovate/jmathanim-skill). The Swinnovate website has its own [privacy policy](https://swinnovate.com/privacy), which covers the website and email you send us.
 
@@ -10,7 +10,7 @@ Nothing. The skill is a set of Markdown instructions that your coding agent read
 
 ## What runs on your computer
 
-When you ask your agent for a video, the skill tells it to build and render a Java project in your own folder. The agent runs Java, Maven and ffmpeg there, and, if you choose one, a voice engine for the narration. Everything it writes (the code, voice clips, videos and subtitle files) stays in that folder.
+When you ask your agent for a video, the skill tells it to build and render a Java project in your own folder. The agent runs Java, Maven and ffmpeg there, and, if you choose it, your system's own voice for the narration. Everything it writes (the code, voice clips, videos and subtitle files) stays in that folder.
 
 ## What is downloaded
 
@@ -19,15 +19,12 @@ Rendering a video downloads software to your computer. Nothing about you is sent
 | When | What | From |
 |---|---|---|
 | The first build | JMathAnim and the libraries it needs, into `~/.m2/` | Maven Central |
-| The Kokoro voice, first use only | The sherpa-onnx speech engine and the Kokoro voice model, about 140 MB, into `~/.jmathanim/tts/`, each checked against a pinned SHA-256 hash | sherpa-onnx's GitHub releases |
 
-Those services have their own privacy policies.
+Maven Central has its own privacy policy.
 
 ## What is sent
 
-Nothing, unless you ask for a cloud voice. The built-in voices (Kokoro, the macOS voice and the Windows voice) run offline.
-
-If you ask the agent to narrate with a cloud voice, such as ElevenLabs or Google, it writes a small program into your project that sends each narration line to the provider you chose, using your own account. That provider's privacy policy and terms then apply to those lines. The skill tells the agent never to write your key into the project.
+Nothing. The voices the skill uses (the macOS voice and the Windows voice) run offline, and narration clips you provide stay in your project.
 
 ## Your coding agent
 

@@ -1,12 +1,12 @@
 ---
 name: jmathanim
-description: "Write, fix and review JMathAnim (Java) animation scenes. Use when code imports com.jmathanim, extends Scene2D, or the user wants an animated video rendered with JMathAnim in Java: explainers, math and diagram videos, data stories, marketing clips, vertical shorts. Covers layout, text, narration with any text-to-speech engine, timing, motion design, charts, live counters, and the library's silent-failure bugs in 1.5.1. Not for Python Manim."
-license: Apache-2.0. See LICENSE and NOTICE in this folder.
+description: "Write, fix and review JMathAnim (Java) animation scenes. Use when code imports com.jmathanim, extends Scene2D, or the user wants an animated video rendered with JMathAnim in Java: explainers, math and diagram videos, data stories, marketing clips, vertical shorts. Covers layout, text, narration with the system voice or recorded clips, timing, motion design, charts, live counters, and the library's silent-failure bugs in 1.5.1. Not for Python Manim."
+license: Apache-2.0. See NOTICE in this folder.
 ---
 
 # JMathAnim
 
-JMathAnim renders 2D animations to MP4 from Java code (`Scene2D`, `play.*`). This skill targets **1.5.1**. Every rule here was checked by rendering, and the example scenes in `examples/` prove each one: each page holds one scene's Java code. Each rule file names its example: read it for working code when a rule is unclear. `KnownBugs`, `MoreKnownBugs` and `OvalBoxCheck` reproduce bugs on purpose, so never copy from them.
+JMathAnim renders 2D animations to MP4 from Java code (`Scene2D`, `play.*`). This skill targets **1.5.1**. Every rule here was checked by rendering. `examples/` holds six complete scenes, one page each, as working code to start from: `Hello` (the smallest scene), `FirstLineSay` (one narrated beat), `BeatTiming` (beats and narration timing), `LayoutBasics` (placing things relative to each other and the safe area), `AnimationBasics` and `Charts`.
 
 ## Before writing a scene
 
@@ -40,7 +40,7 @@ JMathAnim renders 2D animations to MP4 from Java code (`Scene2D`, `play.*`). Thi
 | stack, align, anchors, groups, tables | `rules/layout.md` |
 | play.*, Commands, parallel, same-object animations, effects, paths, sequences, morph | `rules/animation.md` |
 | counters, values that drive objects, updaters, trails, continuous motion | `rules/dynamic.md` |
-| narration with any TTS, beats, script length, pacing, sound effects | `rules/timing-and-beats.md` |
+| narration (system voices, recorded clips), beats, script length, pacing, sound effects | `rules/timing-and-beats.md` |
 | design rules, easing, focus, annotations and emphasis, blur, camera, scene transitions | `rules/motion-design.md` |
 | arrows, connectors, elbows, braces, labels and marks on shapes | `rules/arrows-and-connectors.md` |
 | axes, function graphs, data plots, parametric curves, contours, timelines and Gantt rows | `rules/charts.md` |
@@ -53,5 +53,5 @@ JMathAnim renders 2D animations to MP4 from Java code (`Scene2D`, `play.*`). Thi
 1. Compile with `-Xlint:deprecation,rawtypes` (not `mvn -q`) and fix every warning.
 2. Render a preview: `-Dpreview=true -Daudit=true -Dtts=off`. It is silent and fast. Fix every `AUDIT` and `ERROR` line.
 3. Look at a contact sheet of frames (command in `rules/setup.md`). Check for overlaps, clipped text and anything missing. The audit looks only at the still moment at each `endBeat()`, so for swaps, hops, morphs and objects on paths, also take frames during the motion. Check that pieces meant to stay joined (a box's edges) stay joined, and that labels move with what they label.
-4. Render with the voice (`-Dtts=kokoro`, free; or a cloud voice the user asked for, added as `rules/timing-and-beats.md` shows), and at full size (`-Dsize=1080` or `720`), only when the preview is right. A video with no narration renders with `-Dsize=1080 -Dtts=off`; skip the volume check in step 5.
+4. Render with the voice (`-Dtts=say` on macOS, `-Dtts=windows` on Windows, or the user's own clips through `narrate()`, as `rules/timing-and-beats.md` shows), and at full size (`-Dsize=1080` or `720`), only when the preview is right. A video with no narration renders with `-Dsize=1080 -Dtts=off`; skip the volume check in step 5.
 5. Check the final render. The log must end with `Movie created at ...` and contain no `ERROR`. Then check the voice is really there: `ffmpeg -i video.mp4 -af volumedetect -vn -f null -` must report a `max_volume` well above −60 dB. Don't just check that an audio stream exists. JMathAnim writes one even when it is silent (about −91 dB).

@@ -133,7 +133,7 @@ MathObject<?>[] onStage = stage.stream().filter(getMathObjects()::contains).toAr
 play.run(Commands.fadeOut(QUICK, onStage));
 ```
 
-The same happens to an object taken off with `remove()`. Probe: `examples/MoreKnownBugs.md`.
+The same happens to an object taken off with `remove()`.
 
 ## Rearranging a group
 
@@ -164,4 +164,4 @@ Connectors attached to the members follow them.
 
 Equations that rearrange themselves are in `text.md`; values, counters and things that follow other things are in `dynamic.md`.
 
-Examples: `examples/AnimationBasics.md`, `examples/MoreAnimation.md`.
+Example: `examples/AnimationBasics.md`.

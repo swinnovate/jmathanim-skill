@@ -1,6 +1,6 @@
 # Known bugs in JMathAnim 1.5.1
 
-Each entry was **reproduced by rendering**. Most have a probe in `examples/` that prints a `CHECK` line. If a future version fixes one, its probe prints `CHECK changed`, and the entry here should be updated.
+Each entry was **reproduced by rendering**. Most have a probe scene in the skill's test suite that prints a `CHECK` line, so a future JMathAnim that fixes one shows up there.
 
 Many of these fail **silently**: the build and the run succeed, and the only evidence is an `ERROR` line in the log or something missing from the video. Always scan the render log for `ERROR`.
 
@@ -38,4 +38,3 @@ Traps that aren't bugs live with their topic:
 - `MathObject<?>`: `shapes-and-styling.md`;
 - Windows file locks: `setup.md`.
 
-Examples: `examples/KnownBugs.md`, `examples/MoreKnownBugs.md`, `examples/OvalBoxCheck.md`. They trigger the bugs on purpose, to show each failure: never copy code from them.

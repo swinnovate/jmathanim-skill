@@ -12,7 +12,7 @@ add(co2);
 play.scalar(STANDARD, 315, 420, co2.getArg(0));        // counts 315 → 420
 ```
 
-- The format is a Java `DecimalFormat` pattern: `"0"` whole numbers, `"0.0"` one decimal, `"#,##0"` thousands separators. It follows the default locale, which on many machines prints a decimal comma ("2,4"). `configure()` sets the locale to US English, so `StarterScene` scenes always get a point. Without the starter, call `Locale.setDefault(Locale.US)` before building any counter. Example: `examples/Dynamic.md` checks it under a German locale.
+- The format is a Java `DecimalFormat` pattern: `"0"` whole numbers, `"0.0"` one decimal, `"#,##0"` thousands separators. It follows the default locale, which on many machines prints a decimal comma ("2,4"). `configure()` sets the locale to US English, so `StarterScene` scenes always get a point. Without the starter, call `Locale.setDefault(Locale.US)` before building any counter.
 - `{#1}`, `{#2}`… add more numbers. `play.scalar` takes several at once, but they all share one from/to. For different ranges at the same time, give each its own `ScalarAnimation` in one `play.run`:
 
 ```java
@@ -22,7 +22,7 @@ play.run(ScalarAnimation.make(STANDARD, 7, 5, slots.getArg(0)),     // 7 → 5
 
 - `LatexMathObject.make("$T = {#0}$")` works the same way with `getArg(0)`. Its default format is `0.00`. `getArgumentFormat(0)` returns null until you set one, on both classes, so set it before reading it.
 - **Don't use `JMNumber`.** On 1.5.1 it shows one frozen glyph while its value changes (see `known-bugs.md`).
-- **Change a counter only with `play.scalar` / `ScalarAnimation`, or redraw it yourself.** `t.getArg(0).setValue(v)` from code changes the number but not the drawn text: in an updater without `dependingOn` it never redraws, and with it, it redraws a frame late and ends a step behind. Call `t.performMathObjectUpdateActions()` right after `setValue` (below). Probe: `examples/MoreKnownBugs.md`.
+- **Change a counter only with `play.scalar` / `ScalarAnimation`, or redraw it yourself.** `t.getArg(0).setValue(v)` from code changes the number but not the drawn text: in an updater without `dependingOn` it never redraws, and with it, it redraws a frame late and ends a step behind. Call `t.performMathObjectUpdateActions()` right after `setValue` (below).
 - A plain-text counter is centred, so it grows both ways as digits are added. To keep its left edge still, re-align it from an updater (below).
 
 ## A value that drives other things
@@ -96,4 +96,3 @@ add(fan);
 
 It keeps going through every `play.*` call and `waitSeconds`, until you `remove` the object or unregister the updater.
 
-Example: `examples/Dynamic.md`.

@@ -62,8 +62,8 @@ public class BeatTiming extends StarterScene {
         System.out.printf("CHECK %s narrate(): clip %.3fs, beat lasted %.3fs%n",
                 Math.abs(len - 1.7) < 0.01 && Math.abs(got - (len + BEAT_GAP)) <= 1.0 / fps + 1e-9 ? "ok" : "FAIL", len, got);
 
-        // E: say() runs the TTS command (the test runner's stand-in makes 0.3 s per word), caches
-        // the clip and sizes the beat to it. With no command it estimates from the word count.
+        // E: say() runs the voice (the test runner uses -Dtts=tone, 0.3 s per word), caches
+        // the clip and sizes the beat to it. With no voice it estimates from the word count.
         String line = "Five words in this line.";
         start = getFrameCount();
         double spoken = say(line);
